@@ -155,6 +155,111 @@ textarea::placeholder{color:#90988c}
 .contact-label{display:inline-flex;align-items:center;gap:8px}.contact-label .ui-icon{width:18px;height:18px;color:var(--green-dark)}
 .btn .ui-icon{width:18px;height:18px}
 @media(max-width:700px){.mode-switch .ui-icon{width:13px;height:13px}.step-index .ui-icon{width:15px;height:15px}.section-number .ui-icon{width:20px;height:20px}.btn .ui-icon{width:15px;height:15px}.btn{gap:6px}.mode-switch button{gap:4px}}
+
+/* Responsive questionnaire: mobile-first touch controls and a compact section picker. */
+.mobile-sections{display:none}
+.shell,.sidebar,.main,.hero,.hero-content,.section,#discoveryForm,#sections,#review,#success,.question,.options,.option,.option-copy,.respondent-grid,.respondent-grid label,.actions,.action-left,.action-right,.contact-panel,.contact-fields,.contact-item,.contact-label{min-inline-size:0;max-inline-size:100%}
+.section-head>div:last-child,.review-section-head>h3{min-inline-size:0;overflow-wrap:anywhere}
+.question-head,.qdesc,.option-title,.option-detail,.hero p,.hero h1,.section-title,.section-desc,.review-label,.review-answer,.review-notes,.contact-label{overflow-wrap:anywhere}
+textarea,.respondent-grid input{max-inline-size:100%;min-inline-size:0}
+@media(max-width:900px){
+ html{scroll-padding-top:14px}
+ body{font-size:14px}
+ .shell{display:block;width:100%;padding:clamp(10px,3vw,20px);margin:0 auto;max-width:760px}
+ .sidebar{position:static;width:100%;height:auto;min-height:0;max-height:none;margin-bottom:15px;padding:16px 18px;border-radius:18px;overflow:hidden}
+ .sidebar .brand{padding:0 0 14px;gap:11px;min-width:0}
+ .brand-mark{width:40px;height:40px;flex:none;font-size:22px}
+ .brand-name{font-size:19px;letter-spacing:1.9px}
+ .brand-sub{font-size:11px}
+ .project,.sidebar-note{display:none}
+ .mobile-sections{min-height:54px;width:100%;display:flex;align-items:center;gap:11px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff0b;color:#fff;padding:10px 12px;margin:13px 0 0;text-align:right}
+ .mobile-sections:focus-visible{outline:2px solid #d7d9b6;outline-offset:3px}
+ .mobile-sections .switch-icon{width:36px;height:36px;border-radius:10px;background:#ffffff12;color:#e2d6b5;display:grid;place-items:center;flex:none}
+ .mobile-sections .switch-copy{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px}
+ .mobile-sections .switch-title{font-size:13px;font-weight:700;line-height:1.7;white-space:normal;overflow-wrap:anywhere}
+ .mobile-sections .switch-meta{font-size:11px;line-height:1.5;color:#bbc8b8}
+ .mobile-sections .switch-chevron{display:flex;flex:none;transform:rotate(-90deg);transition:transform .2s ease;color:#cccfc6}
+ .mobile-sections[aria-expanded=true] .switch-chevron{transform:rotate(90deg)}
+ .step-list{display:none;padding:8px 0 0;overflow:visible;gap:5px}
+ .sidebar.sections-open .step-list{display:grid;grid-template-columns:minmax(0,1fr)}
+ .step-link{flex-direction:row;width:100%;min-width:0;justify-content:flex-start;text-align:right;gap:11px;padding:9px 10px;min-height:44px;border-radius:10px}
+ .step-index{width:29px;height:29px;font-size:12px}
+ .step-label{font-size:13px;line-height:1.55;min-width:0;overflow-wrap:anywhere}
+ .step-count{display:block;font-size:11px;margin-right:auto;flex:none}
+ .sidebar-bottom{padding-top:14px;margin-top:0}
+ .progress-info{font-size:12px;line-height:1.5}
+ .progress-info strong{font-size:12px}
+ .progress-track{height:5px;margin-top:9px}
+ .main{width:100%}
+ .topbar{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin:0 0 12px}
+ .preview-indicator{font-size:12px;line-height:1.6;padding-inline:2px;white-space:normal}
+ .mode-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;padding:4px;gap:3px}
+ .mode-switch button{min-width:0;min-height:43px;padding:8px 6px;white-space:normal;font-size:12px;line-height:1.5;gap:6px}
+ .mode-switch .ui-icon{width:16px;height:16px}
+ .hero{width:100%;padding:19px 18px;gap:12px;border-radius:17px;margin-bottom:14px;align-items:flex-start;flex-direction:column}
+ .hero h1{font-size:clamp(21px,5.8vw,29px);line-height:1.55;letter-spacing:-.3px;margin:4px 0 8px}
+ .hero p{font-size:13px;line-height:1.85;max-width:100%}
+ .kicker{font-size:12px}
+ .time-tag{font-size:11px;max-width:100%;align-self:flex-start;white-space:normal}
+ .section{width:100%;padding:20px 17px;border-radius:17px;margin-bottom:13px}
+ .section-head{gap:11px;padding-bottom:16px;align-items:flex-start}
+ .section-number{width:41px;height:41px;flex:none}
+ .section-title{font-size:19px;line-height:1.55}
+ .section-desc{font-size:12px;line-height:1.7}
+ .question{width:100%;min-width:0;min-inline-size:0;padding-top:20px}
+ .question+.question{margin-top:21px}
+ .question-head{display:block;width:100%;max-width:100%;font-size:15px;line-height:1.85;overflow-wrap:anywhere}
+ .required-marker{margin-inline:6px 0;vertical-align:middle}
+ .type-label{display:block;width:100%;margin:3px 0 0;font-size:12px;font-weight:400}
+ .qdesc{font-size:13px;line-height:1.75;margin:5px 0 10px}
+ .options{width:100%;grid-template-columns:minmax(0,1fr);gap:9px}
+ .option{width:100%;padding:13px 12px;min-height:56px;gap:11px;align-items:flex-start}
+ .indicator{width:20px;height:20px;margin-top:3px}
+ .option-copy{flex:1;min-width:0;max-width:100%}
+ .option-title{font-size:14px;line-height:1.75}
+ .option-detail{font-size:12px;line-height:1.75}
+ .field-footer{gap:4px 10px;flex-wrap:wrap;align-items:center}
+ .notes-button,.select-all{min-height:44px;white-space:normal;max-width:100%;font-size:12px;line-height:1.55;padding:8px 0;gap:6px}
+ textarea,.respondent-grid input{font-size:16px;line-height:1.7;padding:12px}
+ textarea{min-height:100px}
+ .respondent-panel{margin:18px 0 22px;padding:15px}
+ .respondent-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+ .respondent-grid label{font-size:13px}
+ .actions{display:flex;width:100%;flex-direction:column;align-items:stretch;gap:8px;margin-bottom:15px;padding:12px;border-radius:15px}
+ .action-left{display:flex;order:0;width:100%}
+ .action-right{display:flex;order:1;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+ .action-caption{display:none}
+ .actions .btn{min-height:46px;padding:11px 14px;white-space:normal;font-size:14px;line-height:1.55;gap:8px}
+ .actions .btn .ui-icon{width:18px;height:18px}
+ .action-left .btn{flex:1;width:100%;justify-content:center}
+ .action-right .btn.secondary{flex:1}
+ .action-right .btn.ghost{font-size:12px;padding:8px 6px;margin-inline-start:auto}
+ .review-section-head{gap:10px;align-items:flex-start}
+ .edit-btn{min-height:40px;flex:none;padding:6px 11px}
+ .review-label,.review-answer{font-size:14px;line-height:1.85}
+ .review-notes{font-size:13px}
+ .footer-note{font-size:11px;line-height:1.7;margin:12px 5px 20px}
+ .success-box{padding:25px 16px}
+ .success-box h2{font-size:23px;overflow-wrap:anywhere}
+ .contact-panel{max-width:100%;padding:14px;margin-top:20px}
+ .contact-item{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;padding:12px;min-width:0}
+ .contact-item a,.contact-item .contact-value{width:100%;max-width:100%;text-align:right;overflow-wrap:anywhere;word-break:break-word}
+ .contact-label{min-width:0;white-space:normal;overflow-wrap:anywhere}
+ .success-actions .btn{white-space:normal;min-height:44px;max-width:100%}
+}
+@media(max-width:360px){
+ .shell{padding:9px}
+ .sidebar{padding:14px}
+ .hero,.section{padding:17px 13px}
+ .hero h1{font-size:21px}
+ .section-title{font-size:18px}
+ .section-number{width:36px;height:36px}
+ .mode-switch button{font-size:11px;gap:4px}
+ .option{padding:11px 10px;gap:9px}
+ .option-title{font-size:13px}
+ .action-right .btn.ghost{padding-inline:3px}
+}
+@media(prefers-reduced-motion:reduce){.mobile-sections .switch-chevron{transition:none!important}}
 </style>
 <!-- Embedded subset of Noto Sans Arabic; Copyright Google LLC and Google Inc. 2010–2020. SIL Open Font License 1.1. PREAMBLE
  .
@@ -277,6 +382,9 @@ textarea::placeholder{color:#90988c}
 <aside class="sidebar">
 <div class="brand"><div class="brand-mark" aria-hidden="true">K</div><div><div class="brand-name">KAHRAMAN</div><div class="brand-sub">متجر كهرمان للأزياء</div></div></div>
 <div class="project"><h2>إعادة تصميم<br>المتجر الإلكتروني</h2><p>مرحلة اكتشاف المتطلبات وتحديد نطاق العمل.</p></div>
+<button type="button" class="mobile-sections" id="mobileSections" aria-controls="stepList" aria-expanded="false">
+<span class="switch-icon" data-icon="ListChecks"></span><span class="switch-copy"><span class="switch-title" id="mobileSectionTitle">الهدف والهوية</span><span class="switch-meta" id="mobileSectionMeta">القسم ١ من ٥</span></span><span class="switch-chevron" data-icon="ChevronLeft"></span>
+</button>
 <nav class="step-list" id="stepList" aria-label="أقسام الاستبيان"></nav>
 <div class="sidebar-bottom"><div class="progress-info"><span>اكتمال الإجابات المطلوبة</span><strong id="progressText">٠٪</strong></div><div class="progress-track" role="progressbar" aria-label="اكتمال الاستبيان" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack"><div class="progress-fill" id="progressFill"></div></div><p class="sidebar-note">يمكنكم العودة إلى أي قسم وتعديل إجاباتكم.</p></div>
 </aside>
@@ -427,9 +535,17 @@ function renderQuestion(q){
 function renderSections(){
  $('sections').innerHTML=sections.map((s,i)=>'<section class="section" id="section-'+s.id+'" aria-labelledby="section-title-'+s.id+'"><header class="section-head"><div class="section-number" aria-hidden="true">'+(icon(sectionIcons[i])||ar(i+1))+'</div><div><h2 class="section-title" id="section-title-'+s.id+'">'+esc(s.title)+'</h2><p class="section-desc">'+esc(s.desc)+'</p></div></header>'+s.questions.map(renderQuestion).join('')+'</section>').join('');
 }
+function setSectionPicker(open){const panel=$('mobileSections');document.querySelector('.sidebar').classList.toggle('sections-open',open);panel.setAttribute('aria-expanded',String(open))}
+function updateMobileSections(){
+ const isReview=view==='review',isSuccess=view==='success';
+ $('mobileSectionTitle').textContent=isSuccess?'تم إرسال الإجابات':isReview?'مراجعة الإجابات':mode==='all'?'أقسام الاستبيان':sections[stage].title;
+ $('mobileSectionMeta').textContent=isSuccess?'اكتمل الاستبيان':isReview?'اضغطوا للعودة إلى أي قسم':mode==='all'?'اختاروا قسمًا للانتقال إليه':'القسم '+ar(stage+1)+' من '+ar(sections.length);
+ $('mobileSections').disabled=isSuccess&&IS_LIVE;
+}
 function updateProgress(){
  const done=required.filter(answered).length,percent=Math.round(done/required.length*100);
  $('progressText').textContent=ar(percent)+'٪';$('progressFill').style.width=percent+'%';$('progressTrack').setAttribute('aria-valuenow',percent);
+ updateMobileSections();
  $('stepList').innerHTML=sections.map((s,i)=>{const req=s.questions.filter(q=>q.required),n=req.filter(answered).length,complete=n===req.length;return '<button type="button" class="step-link '+(stage===i&&view==='form'?'active ':'')+(complete?'complete':'')+'" data-step="'+i+'" '+(stage===i&&view==='form'?'aria-current="step"':'')+'><span class="step-index">'+(complete?(icon('Check')||'✓'):ar(i+1))+'</span><span class="step-label">'+esc(s.short)+'</span><span class="step-count">'+ar(n)+' / '+ar(req.length)+'</span></button>'}).join('');
 }
 function updateOptions(q){
@@ -439,6 +555,7 @@ function updateOptions(q){
  if(answered(q)){el.classList.remove('invalid');el.querySelector('.error-text')?.classList.add('hidden')}
 }
 function showView(scroll=false,persist=true){
+ setSectionPicker(false);
  const form=view==='form', review=view==='review', success=view==='success';
  $('sections').classList.toggle('hidden',!form);$('review').classList.toggle('hidden',!review);$('success').classList.toggle('hidden',!success);$('actions').classList.toggle('hidden',success);
  sections.forEach((s,i)=>$('section-'+s.id).classList.toggle('hidden',mode==='steps'&&i!==stage));
@@ -522,6 +639,8 @@ $('discoveryForm').addEventListener('click',e=>{
  if(b.id==='downloadBtn')exportAnswers();
  if(b.id==='editAgainBtn'){view='form';showView(true)}
 });
+$('mobileSections').addEventListener('click',()=>setSectionPicker($('mobileSections').getAttribute('aria-expanded')!=='true'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('mobileSections').getAttribute('aria-expanded')==='true'){setSectionPicker(false);$('mobileSections').focus()}});
 $('stepList').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(!b)return;stage=Number(b.dataset.step);view='form';showView(mode==='steps');if(mode==='all')$('section-'+sections[stage].id).scrollIntoView({behavior:'smooth'})});
 $('modeAll').addEventListener('click',()=>{mode='all';view='form';showView(true)});
 $('modeSteps').addEventListener('click',()=>{mode='steps';stage=0;view='form';showView(true)});
