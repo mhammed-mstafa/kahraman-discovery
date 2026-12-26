@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#252c27">
+<title>كهرمان | إدارة الاستبيان</title>
+<style>
+@font-face{font-family:Kahraman;src:url('/font-regular.woff') format('woff');font-weight:400 500;font-display:swap}
+@font-face{font-family:Kahraman;src:url('/font-bold.woff') format('woff');font-weight:600 900;font-display:swap}
+:root{--paper:#f5f3ed;--ink:#252c27;--green:#36533c;--muted:#727a70;--line:#e1e4dd;--white:#fff;--gold:#c6ad83;--light:#edf3e9;--danger:#a23f38}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font:400 14px/1.85 Kahraman,Tahoma,sans-serif}button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}button:focus-visible,input:focus-visible{outline:3px solid #b9c9ae;outline-offset:3px}.hidden,[hidden]{display:none!important}
+.wrap{max-width:1260px;margin:auto;padding:26px 30px}.header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.brand{display:flex;gap:12px;align-items:center}.brandmark{height:45px;width:45px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);background:var(--ink);color:var(--gold);font:23px Georgia,serif}.brandname{font:400 20px Georgia,serif;letter-spacing:2px;direction:ltr}.subtitle{font-size:11px;color:var(--muted);margin-top:3px}.btn{border:0;border-radius:11px;padding:11px 17px;font-weight:700;background:var(--green);color:#fff;white-space:nowrap}.btn:hover{background:#294731}.btn.secondary{color:var(--green);background:white;border:1px solid var(--line)}.btn.secondary:hover{background:var(--light)}.btn.text{background:transparent;color:var(--green);padding:7px 9px}.btn.text:hover{background:var(--light)}
+.login-layout{display:grid;place-items:center;min-height:calc(100vh - 150px);padding:20px}.login{width:100%;max-width:470px;background:#fff;border:1px solid var(--line);border-radius:25px;overflow:hidden;box-shadow:0 15px 50px #26302a0a}.login-top{padding:28px 30px 23px;background:var(--ink);color:#fff;position:relative;overflow:hidden}.login-top:after{content:"";position:absolute;width:150px;height:150px;border:1px solid #bca77b30;box-shadow:0 0 0 24px #ffffff08,0 0 0 48px #ffffff05;border-radius:50%;inset:-62px auto auto -44px}.login-top h1{font-size:25px;margin:0 0 5px;position:relative;z-index:1}.login-top p{font-size:12px;color:#cad2c9;margin:0;position:relative;z-index:1}.login-body{padding:28px 30px}.field{display:flex;flex-direction:column;gap:7px;font-weight:600;font-size:12px;margin-bottom:17px}.input{width:100%;background:#fcfdfb;border:1px solid #d6ddd3;padding:12px 13px;border-radius:11px;color:var(--ink);min-width:0}.input:focus{border-color:#859c80}.login-body .btn{width:100%;margin-top:4px}.error{color:var(--danger);font-size:12px;margin:10px 0}.login-note{font-size:11px;color:var(--muted);text-align:center;margin:17px 0 0}
+.overview{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:21px;padding:26px 29px;border-radius:23px;background:var(--ink);color:#fff}.overview h1{font-size:clamp(25px,3vw,35px);margin:0 0 6px;line-height:1.65}.overview p{font-size:13px;margin:0;color:#bfcbc0}.stat{min-width:120px;border-right:1px solid #ffffff30;padding-right:22px}.stat strong{font-size:37px;display:block;line-height:1.3;color:#e7dbc1;font-weight:700}.stat span{font-size:11px;color:#c4cfc3}
+.panel{border:1px solid var(--line);background:white;border-radius:19px;overflow:hidden}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:19px 23px;border-bottom:1px solid var(--line)}.toolbar h2{font-size:17px;margin:0}.toolbar-controls{display:flex;align-items:center;gap:8px}.search{max-width:280px;padding:9px 12px;font-size:12px}
+.table-scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right}thead{background:#f5f7f3}th{font-size:11px;color:var(--muted);font-weight:600;padding:13px 20px;white-space:nowrap}td{padding:17px 20px;border-bottom:1px solid #eef0eb;font-size:13px;vertical-align:middle}tr:last-child td{border-bottom:0}tbody tr:hover{background:#fcfdfb}.client-cell{font-weight:700;color:var(--ink)}.company{color:var(--muted)}.time{white-space:nowrap;color:var(--muted);font-size:12px}.footer{display:flex;align-items:center;justify-content:space-between;padding:15px 22px;border-top:1px solid var(--line);gap:10px}.muted{font-size:12px;color:var(--muted)}.pager{display:flex;align-items:center;gap:8px}.pager .btn{padding:7px 12px;font-size:12px}
+.empty{padding:50px 20px;text-align:center}.empty-mark{font-size:22px;display:grid;place-items:center;margin:0 auto 13px;border:1px solid var(--line);background:var(--light);border-radius:18px;width:60px;height:60px;color:var(--green)}.empty h3{margin:0 0 5px;font-size:17px}.empty p{margin:0;font-size:12px;color:var(--muted)}
+.detail-head{padding:22px 25px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px}.detail-head h2{font-size:21px;margin:0}.detail-head p{font-size:12px;color:var(--muted);margin:3px 0 0;overflow-wrap:anywhere}.detail-content{padding:9px 25px 25px}.section-block h3{font-size:15px;color:var(--green);padding:12px 0 8px;margin:15px 0 0;border-bottom:1px solid #dfe6dc}.answer-row{padding:14px 0;border-bottom:1px solid #eff1ed}.answer-row:last-child{border-bottom:0}.question{font-weight:700;margin:0 0 5px;font-size:13px}.answer{margin:0;color:#465748;white-space:pre-wrap;overflow-wrap:anywhere}.note{margin-top:10px;padding:9px 13px;background:#f5f3ed;border-radius:8px;font-size:12px;color:#69655d;white-space:pre-wrap;overflow-wrap:anywhere}.note b{color:#4e5048}.back{margin-bottom:12px}
+@media(max-width:700px){.wrap{padding:14px}.header{margin-bottom:17px}.brandmark{width:38px;height:38px;font-size:20px}.brandname{font-size:17px}.subtitle{font-size:10px}.login-layout{padding:0}.login-top,.login-body{padding:22px}.overview{padding:18px 20px;gap:10px}.overview h1{font-size:23px}.overview p{font-size:11px}.stat{min-width:72px;padding-right:12px}.stat strong{font-size:28px}.stat span{font-size:10px}.toolbar{align-items:stretch;flex-direction:column;padding:16px}.toolbar-controls{width:100%}.search{max-width:none}.toolbar h2{font-size:15px}th,td{padding:12px 11px}.table-scroll table{min-width:500px}.footer{padding:12px;gap:6px}.footer .muted{font-size:10px}.detail-head{padding:17px;align-items:start;flex-direction:column}.detail-content{padding:8px 16px 20px}.btn{font-size:12px;padding:9px 13px}}
+
+.header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.settings-panel{background:white;border:1px solid var(--line);border-radius:19px;padding:23px;margin-bottom:18px}
+.settings-panel h2{margin:0 0 5px;font-size:17px}.settings-panel p{margin:0;color:var(--muted);font-size:12px}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:17px}.toggle-row label{font-weight:700}.toggle-row input{width:21px;height:21px;accent-color:var(--green);cursor:pointer}
+.field-row{display:grid;grid-template-columns:1fr .8fr 1.5fr auto;gap:9px;padding:13px 0;border-bottom:1px solid #eef0ec;align-items:end}
+.field-row label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:11px;color:var(--muted)}
+.field-row select{font:inherit;width:100%;background:#fcfdfb;border:1px solid #d6ddd3;padding:11px 8px;border-radius:10px;color:var(--ink)}
+.field-row .input{padding:9px 11px;font-size:12px}.remove{border:1px solid #e6d5d4;background:#fff;color:var(--danger);padding:9px 12px;border-radius:9px;font-weight:700;font-size:12px;white-space:nowrap}
+.settings-actions{display:flex;align-items:center;justify-content:space-between;margin-top:20px;gap:10px;flex-wrap:wrap}
+.settings-msg{font-size:12px;color:var(--green);margin-top:12px}
+@media(max-width:700px){.header-actions{gap:4px;justify-content:end}.header-actions .btn{font-size:10px;padding:7px 9px}.settings-panel{padding:16px}.field-row{grid-template-columns:1fr 1fr;gap:8px}.field-row label:nth-child(3){grid-column:1/-1}.remove{justify-self:start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="header"><div class="brand"><div class="brandmark" aria-hidden="true">K</div><div><div class="brandname">KAHRAMAN</div><div class="subtitle">إدارة استبيان إعادة التصميم</div></div></div><div class="header-actions"><button id="navList" class="btn secondary hidden" type="button">الإرسالات</button><button id="navSettings" class="btn secondary hidden" type="button">إعدادات التواصل</button><button id="logout" class="btn secondary hidden" type="button">تسجيل الخروج</button></div></header>
+<main>
+<div id="loading" class="empty"><span class="muted">جارٍ التحقق من الجلسة…</span></div>
+<section id="login" class="login-layout hidden"><form id="loginForm" class="login">
+<div class="login-top"><h1>تسجيل دخول الإدارة</h1><p>مراجعة الإجابات الواردة من العملاء.</p></div>
+<div class="login-body">
+<label class="field">اسم المستخدم<input class="input" name="username" id="username" required autocomplete="username" dir="ltr" maxlength="100"></label>
+<label class="field">كلمة المرور<input class="input" name="password" id="password" type="password" required autocomplete="current-password" dir="ltr" maxlength="200"></label>
+<button class="btn" id="loginBtn" type="submit">تسجيل الدخول</button>
+<p class="error hidden" id="loginError" role="alert"></p><p class="login-note">هذه الصفحة مخصصة لإدارة الاستبيان فقط.</p>
+</div></form></section>
+<section id="dashboard" class="hidden">
+<div class="overview"><div><h1>إجابات الاستبيان</h1><p>مراجعة بيانات العملاء، والاختيارات والملاحظات المرسلة.</p></div><div class="stat"><strong id="total">–</strong><span>إرسال مستلم</span></div></div>
+<div class="panel"><div class="toolbar"><h2>جميع الإرسالات</h2><div class="toolbar-controls"><input id="search" type="search" class="input search" placeholder="البحث بالاسم أو الشركة" aria-label="البحث بالاسم أو الشركة" maxlength="120"><button id="refresh" class="btn secondary" type="button">تحديث</button></div></div>
+<div id="listState" class="empty"><span class="muted">جارٍ تحميل الإجابات…</span></div>
+<div id="tableWrap" class="table-scroll hidden"><table><thead><tr><th>اسم العميل</th><th>الشركة</th><th>تاريخ الإرسال</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="footer"><span class="muted" id="resultsCount"></span><div class="pager"><button id="prev" class="btn secondary" disabled>السابق</button><span class="muted" id="pageLabel">١</span><button id="next" class="btn secondary" disabled>التالي</button></div></div>
+</div>
+</section>
+<section id="settings" class="hidden">
+<div class="overview"><div><h1>إعدادات التواصل</h1><p>تحكم في بيانات التواصل التي تظهر للعملاء بعد إرسال إجاباتهم.</p></div></div>
+<div class="settings-panel">
+<div class="toggle-row"><div><h2>إظهار قسم التواصل</h2><p>إلغاء التفعيل يخفي جميع بيانات التواصل من شاشة تأكيد الإرسال.</p></div><input id="contactEnabled" type="checkbox" aria-label="تفعيل قسم التواصل"></div>
+<div><h2>حقول التواصل</h2><p>أضف وسائل التواصل أو عدّل الاسم والقيمة ونوع الحقل.</p></div>
+<div id="contactRows"></div>
+<div class="settings-actions"><button class="btn secondary" id="addContact" type="button">+ إضافة حقل</button><button class="btn" id="saveContact" type="button">حفظ الإعدادات</button></div>
+<p class="settings-msg" id="settingsMessage" role="status"></p>
+</div></section>
+<section id="detail" class="hidden"><button class="btn secondary back" id="backToList" type="button">← العودة إلى الإرسالات</button><div id="detailPanel" class="panel"></div></section>
+</main></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), ar=n=>Number(n).toLocaleString('ar-EG');
+const groups=[{title:'الهدف والهوية',ids:['goal','reference','identity']},{title:'نطاق الصفحات',ids:['pages','admin']},{title:'الوظائف وتجربة الشراء',ids:['features','measurements','checkout_flow','currency']},{title:'الأجهزة واللغات',ids:['devices','languages','constraints']},{title:'التسليم والموعد',ids:['assets','deliverables','deadline','extra']}];
+const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+let page=1,query='',debounce,currentDetail=null,requestVersion=0,contactSettings={enabled:true,fields:[]};
+function show(id){['loading','login','dashboard','detail','settings'].forEach(x=>$(x).classList.toggle('hidden',x!==id));['logout','navList','navSettings'].forEach(x=>$(x).classList.toggle('hidden',id==='login'||id==='loading'))}
+const api=async(action,options={})=>{const {params={},...rest}=options;const u=new URL('/api/admin',location.origin);u.searchParams.set('action',action);for(const [k,v] of Object.entries(params))u.searchParams.set(k,v);const r=await fetch(u,{...rest,cache:'no-store',credentials:'same-origin'});const data=await r.json().catch(()=>({}));return {status:r.status,...data}};
+function time(value){const d=new Date(value);return isNaN(d)?'—':new Intl.DateTimeFormat('ar-EG',{dateStyle:'medium',timeStyle:'short'}).format(d)}
+function state(title,desc,mark='؟'){$('listState').innerHTML='<div class="empty-mark">'+esc(mark)+'</div><h3>'+esc(title)+'</h3><p>'+esc(desc)+'</p>';$('listState').classList.remove('hidden');$('tableWrap').classList.add('hidden')}
+async function loadList(){
+ const version=++requestVersion;show('dashboard');state('جارٍ التحميل','يرجى الانتظار قليلًا…','…');$('prev').disabled=true;$('next').disabled=true;
+ try{
+ const r=await api('list',{params:{page,q:query}});
+ if(version!==requestVersion)return;
+ if(r.status===401){show('login');return}if(!r.ok)throw Error();
+ $('total').textContent=ar(r.total);$('pageLabel').textContent=ar(r.page);$('resultsCount').textContent=ar(r.matched)+' نتيجة';
+ $('prev').disabled=r.page<=1;$('next').disabled=r.page*r.size>=r.matched;
+ if(!r.items.length){state(query?'لا توجد نتائج':'لا توجد إرسالات حتى الآن',query?'جرّب البحث عن اسم أو شركة مختلفة.':'ستظهر إجابات العملاء هنا عند إرسال الاستبيان.','–');return}
+ $('rows').innerHTML=r.items.map(x=>'<tr><td class="client-cell">'+esc(x.respondent?.name||'لم يُذكر الاسم')+'</td><td class="company">'+esc(x.respondent?.company||'—')+'</td><td class="time">'+esc(time(x.submittedAt))+'</td><td><button type="button" class="btn text" data-id="'+esc(x._id)+'">عرض التفاصيل ←</button></td></tr>').join('');
+ $('listState').classList.add('hidden');$('tableWrap').classList.remove('hidden');
+ }catch(e){if(version===requestVersion)state('تعذر تحميل الإرسالات','اضغط على تحديث لإعادة المحاولة.','!')}
+}
+function answerText(x){const a=x?.answerLabel;if(Array.isArray(a))return a.length?a.join('، '):'لم تتم الإجابة';return a===null||a===undefined||a===''?'لم تتم الإجابة':String(a)}
+async function loadDetail(id){
+ ++requestVersion;show('detail');$('detailPanel').innerHTML='<div class="empty">جارٍ تحميل الإجابة…</div>';currentDetail=null;
+ try{const r=await api('detail',{params:{id}});if(r.status===401){show('login');return}if(!r.ok)throw Error();const d=r.submission;currentDetail=d;
+ const responses=Array.isArray(d.responses)?d.responses:[];const map=Object.fromEntries(responses.map(x=>[x.questionId,x]));
+ $('detailPanel').innerHTML='<div class="detail-head"><div><h2>'+esc(d.respondent?.name||'إرسال دون اسم')+'</h2><p>'+esc(d.respondent?.company?'الشركة: '+d.respondent.company+' · ':'')+'تاريخ الإرسال: '+esc(time(d.submittedAt))+'</p></div><button class="btn secondary" id="copySummary" type="button">نسخ الإجابات</button></div><div class="detail-content">'+groups.map(g=>'<section class="section-block"><h3>'+esc(g.title)+'</h3>'+g.ids.map(id=>map[id]).filter(Boolean).map(x=>'<div class="answer-row"><p class="question">'+esc(x.question)+'</p><p class="answer">'+esc(answerText(x))+'</p>'+(x.note?'<div class="note"><b>ملاحظة:</b> '+esc(x.note)+'</div>':'')+'</div>').join('')+'</section>').join('')+'</div>';window.scrollTo({top:0,behavior:'smooth'});
+ }catch(e){$('detailPanel').innerHTML='<div class="empty"><h3>تعذر تحميل الإجابة</h3><p>ارجع إلى القائمة وحاول مرة أخرى.</p></div>'}
+}
+$('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();const b=$('loginBtn'),err=$('loginError');b.disabled=true;b.textContent='جارٍ تسجيل الدخول…';err.classList.add('hidden');
+ try{const r=await api('login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('username').value,password:$('password').value})});if(r.ok){$('password').value='';await loadList();return}err.textContent=r.status===429?'محاولات كثيرة. يرجى الانتظار قليلًا قبل المحاولة مجددًا.':r.status===401?'اسم المستخدم أو كلمة المرور غير صحيحة.':'تعذر تسجيل الدخول، حاول مرة أخرى.';err.classList.remove('hidden')}
+ catch(e){err.textContent='تعذر الاتصال بالخادم.';err.classList.remove('hidden')}finally{b.disabled=false;b.textContent='تسجيل الدخول'}
+});
+$('logout').addEventListener('click',async()=>{try{const r=await api('logout',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});if(!r.ok)throw Error();currentDetail=null;$('rows').innerHTML='';$('detailPanel').innerHTML='';$('password').value='';show('login')}catch(e){alert('تعذر تسجيل الخروج، يرجى المحاولة مرة أخرى.')}});
+$('refresh').addEventListener('click',loadList);
+$('search').addEventListener('input',()=>{clearTimeout(debounce);debounce=setTimeout(()=>{query=$('search').value.trim();page=1;loadList()},250)});
+$('prev').addEventListener('click',()=>{if(page>1){page--;loadList()}});
+$('next').addEventListener('click',()=>{page++;loadList()});
+$('rows').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)loadDetail(b.dataset.id)});
+$('backToList').addEventListener('click',()=>{currentDetail=null;loadList()});
+$('detailPanel').addEventListener('click',async e=>{if(e.target.id!=='copySummary'||!currentDetail)return;const d=currentDetail;const text=[d.respondent?.name||'إرسال دون اسم',d.respondent?.company||'',time(d.submittedAt),'',...d.responses.map(x=>x.question+'\n'+answerText(x)+(x.note?'\nملاحظة: '+x.note:'')+'\n')].join('\n');try{await navigator.clipboard.writeText(text);e.target.textContent='تم النسخ'}catch{e.target.textContent='تعذر النسخ'}});
+const contactTypes=[['text','نص'],['email','بريد إلكتروني'],['whatsapp','واتساب'],['phone','هاتف'],['url','رابط HTTPS']];
+function renderContact(){
+ $('contactEnabled').checked=contactSettings.enabled;
+ $('contactRows').innerHTML=contactSettings.fields.map((f,i)=>'<div class="field-row" data-index="'+i+'"><label>عنوان الحقل<input class="input" data-prop="label" value="'+esc(f.label)+'" maxlength="60" placeholder="مثال: البريد الإلكتروني"></label><label>النوع<select data-prop="type">'+contactTypes.map(t=>'<option value="'+t[0]+'" '+(f.type===t[0]?'selected':'')+'>'+t[1]+'</option>').join('')+'</select></label><label>القيمة<input class="input" data-prop="value" value="'+esc(f.value)+'" maxlength="300" placeholder="بيانات التواصل"></label><button type="button" class="remove" data-remove="'+i+'">حذف</button></div>').join('');
+ if(!contactSettings.fields.length)$('contactRows').innerHTML='<p class="muted" style="padding:14px 0">لم تتم إضافة أي حقول بعد.</p>';
+}
+async function loadSettings(){
+ ++requestVersion;show('settings');$('settingsMessage').textContent='جارٍ تحميل الإعدادات…';$('saveContact').disabled=true;$('addContact').disabled=true;
+ try{const r=await api('settings');if(r.status===401){show('login');return}if(!r.ok)throw Error();contactSettings=r.settings;renderContact();$('settingsMessage').textContent='';$('addContact').disabled=false;$('saveContact').disabled=false}
+ catch(e){$('settingsMessage').textContent='تعذر تحميل الإعدادات. اضغط على إعدادات التواصل لتجربة التحميل مرة أخرى.'}
+}
+$('contactRows').addEventListener('input',e=>{const f=e.target.closest('[data-index]');if(f&&e.target.dataset.prop)contactSettings.fields[Number(f.dataset.index)][e.target.dataset.prop]=e.target.value});
+$('contactRows').addEventListener('change',e=>{const f=e.target.closest('[data-index]');if(f&&e.target.dataset.prop)contactSettings.fields[Number(f.dataset.index)][e.target.dataset.prop]=e.target.value});
+$('contactRows').addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(b){contactSettings.fields.splice(Number(b.dataset.remove),1);renderContact();$('settingsMessage').textContent='لم تُحفظ التغييرات بعد.'}});
+$('contactEnabled').addEventListener('change',()=>{contactSettings.enabled=$('contactEnabled').checked;$('settingsMessage').textContent='لم تُحفظ التغييرات بعد.'});
+$('addContact').addEventListener('click',()=>{if(contactSettings.fields.length>=20)return;contactSettings.fields.push({id:crypto.randomUUID(),label:'',type:'text',value:''});renderContact();$('contactRows').lastElementChild?.querySelector('input')?.focus();$('settingsMessage').textContent='لم تُحفظ التغييرات بعد.'});
+$('saveContact').addEventListener('click',async()=>{const button=$('saveContact');button.disabled=true;$('settingsMessage').textContent='جارٍ الحفظ…';
+ try{const r=await api('settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(contactSettings)});if(r.status===401){show('login');return}if(!r.ok){$('settingsMessage').textContent=r.status===400?'يرجى إكمال عنوان وقيمة كل حقل واستخدام صيغة صحيحة للبريد والهاتف والرابط.':'تعذر حفظ الإعدادات.';return}contactSettings=r.settings;renderContact();$('settingsMessage').textContent='تم حفظ إعدادات التواصل بنجاح.'}
+ catch(e){$('settingsMessage').textContent='تعذر الاتصال بالخادم.'}finally{button.disabled=false}
+});
+$('navList').addEventListener('click',()=>{page=1;loadList()});
+$('navSettings').addEventListener('click',loadSettings);
+(async()=>{try{const r=await api('session');if(r.ok)await loadList();else show('login')}catch{show('login')}})();
+</script></body></html>

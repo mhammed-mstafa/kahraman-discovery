@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#252c27">
+<title>كهرمان | تحديد نطاق إعادة التصميم</title>
+<style>
+@font-face{font-family:Kahraman Sans;src:url('/font-regular.woff') format('woff');font-weight:400 500;font-display:swap}
+@font-face{font-family:Kahraman Sans;src:url('/font-bold.woff') format('woff');font-weight:600 900;font-display:swap}
+:root{--ink:#252c27;--ink2:#424b43;--muted:#6c746f;--paper:#f5f3ed;--white:#fff;--line:#e1e4dd;--green:#57735d;--green-dark:#36533c;--celadon:#eef4e9;--gold:#b99463;--danger:#a53939;--radius:18px;--font:'Kahraman Sans',Tahoma,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:26px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 14px/1.85 var(--font);min-height:100vh}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #adba93;outline-offset:3px}
+button:disabled{cursor:not-allowed;opacity:.45}
+.hidden,[hidden]{display:none!important}
+.shell{max-width:1360px;margin:auto;padding:30px 32px;display:grid;grid-template-columns:302px minmax(0,1fr);gap:24px;align-items:start}
+.sidebar{position:sticky;top:26px;background:var(--ink);color:#fff;border-radius:24px;min-height:calc(100vh - 56px);overflow:hidden;padding:26px;display:flex;flex-direction:column;isolation:isolate}
+.sidebar:before{content:"";position:absolute;inset:auto auto -130px -116px;width:270px;height:270px;border:1px solid #ffffff19;border-radius:50%;box-shadow:0 0 0 34px #ffffff08,0 0 0 70px #ffffff05;z-index:-1}
+.brand{display:flex;align-items:center;gap:12px;padding-bottom:25px;border-bottom:1px solid #ffffff20}
+.brand-mark{width:44px;height:44px;display:grid;place-items:center;border:1px solid #afaa83;border-radius:50%;font-family:Georgia,serif;font-weight:400;font-size:24px;color:#dfc59e}
+.brand-name{font:400 21px/1.1 Georgia,serif;letter-spacing:2.7px;direction:ltr}
+.brand-sub{color:#b8c0b7;font-size:10px;margin-top:4px}
+.project{margin:26px 0 25px}
+.project h2{font-size:23px;line-height:1.75;margin:0 0 6px}
+.project p{color:#b8c2b7;font-size:12px;margin:0;line-height:1.9}
+.step-list{display:grid;gap:6px}
+.step-link{display:flex;align-items:center;text-align:right;gap:13px;border:0;background:transparent;color:#c0c8bf;border-radius:12px;padding:11px 9px;transition:.2s;width:100%}
+.step-link:hover{background:#ffffff0b;color:#fff}
+.step-link.active{background:#ffffff12;color:#fff}
+.step-index{border:1px solid #ffffff35;color:#ccd2c9;border-radius:50%;width:33px;height:33px;display:grid;place-items:center;flex:none;font-size:12px}
+.step-link.active .step-index{background:#dbd9bb;color:#25302a;border-color:#dbd9bb}
+.step-link.complete .step-index{border-color:#a1b697;color:#d7e8cb}
+.step-label{font-size:13px;font-weight:600}
+.step-count{font-size:10px;color:#aeb8a9;margin-right:auto;white-space:nowrap}
+.sidebar-bottom{margin-top:auto;padding-top:32px}
+.progress-info{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#c4cdc0}
+.progress-info strong{font-size:13px;color:#fff}
+.progress-track{height:6px;border-radius:99px;background:#ffffff20;margin-top:12px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:#d8c6a0;transition:width .25s;border-radius:99px}
+.sidebar-note{color:#9aa69a;font-size:10px;margin:15px 0 0}
+.main{min-width:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:15px}
+.preview-indicator{display:flex;align-items:center;gap:7px;color:#62695b;font-size:12px}
+.preview-indicator:before{content:"";width:8px;height:8px;border-radius:50%;background:#ba955d;flex:none}
+.mode-switch{display:flex;background:#e9e9e1;padding:4px;border-radius:11px;gap:2px}
+.mode-switch button{border:0;background:transparent;color:#626962;font-weight:600;font-size:11px;padding:7px 11px;border-radius:8px;white-space:nowrap}
+.mode-switch button.active{background:#fff;color:var(--ink);box-shadow:0 1px 5px #00000009}
+.hero{border:1px solid var(--line);position:relative;overflow:hidden;border-radius:24px;background:#fff;padding:28px 31px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.hero:after{content:"";position:absolute;left:-75px;top:-117px;width:240px;height:240px;border-radius:50%;border:1px solid #b9986428;box-shadow:0 0 0 30px #b9986409,0 0 0 60px #b9986408;pointer-events:none}
+.hero-content{max-width:100%;position:relative;z-index:1}
+.kicker{font-size:11px;color:var(--green-dark);font-weight:700}
+.hero h1{font-size:clamp(23px,3.1vw,36px);line-height:1.65;margin:3px 0 8px;letter-spacing:-1px}
+.hero p{margin:0;color:var(--muted);font-size:13px;max-width:640px}
+.time-tag{display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:11px;color:#5e655a;align-self:flex-start;padding:6px 10px;border:1px solid #e4e5dc;border-radius:20px;position:relative;z-index:1;background:#fff}
+.time-tag svg{width:15px;height:15px}
+.section{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:27px 31px;margin-bottom:18px;animation:appear .23s ease-out}
+@keyframes appear{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.section-head{display:flex;gap:13px;align-items:center;padding-bottom:19px;border-bottom:1px solid #eff0ec}
+.section-number{font-size:15px;font-weight:700;display:grid;place-items:center;width:42px;height:42px;background:var(--celadon);border-radius:13px;color:var(--green-dark);flex:none}
+.section-title{font-size:20px;margin:0;font-weight:700;line-height:1.6}
+.section-desc{font-size:12px;color:var(--muted);margin:2px 0 0}
+.question{border:0;padding:23px 0 0;margin:0;min-width:0}
+.question+.question{margin-top:22px;border-top:1px solid #eff0ec}
+.question-head{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;font-weight:700;font-size:15px;line-height:1.9;padding:0;width:100%}
+.required-marker{width:5px;height:5px;border-radius:50%;background:var(--gold);display:inline-block;flex:none;margin-bottom:2px}
+.type-label{margin-right:auto;font-size:11px;color:var(--muted);font-weight:400}
+.qdesc{font-size:12px;color:var(--muted);margin:5px 0 12px}
+.options{display:grid;gap:9px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:11px}
+.option{position:relative;display:flex;align-items:flex-start;gap:10px;border:1px solid #dde2da;border-radius:12px;padding:13px 13px;min-height:58px;color:var(--ink2);background:#fff;cursor:pointer;transition:border-color .18s,background .18s;line-height:1.85}
+.option:hover{border-color:#9cae99;background:#fbfcf9}
+.option.selected{border-color:#6c896e;background:#f1f6ee;color:#2f4b34}
+.indicator{width:19px;height:19px;border:1.5px solid #bbbfb9;border-radius:50%;margin-top:4px;display:grid;place-items:center;flex:none;background:white;transition:all .15s}
+.option.checkbox .indicator{border-radius:5px}
+.option.selected .indicator{border-color:var(--green);background:var(--green)}
+.option.selected .indicator:after{content:"";width:7px;height:7px;border-radius:50%;background:#fff}
+.option.checkbox.selected .indicator:after{height:8px;width:5px;border-radius:0;background:transparent;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg);margin-bottom:2px}
+.option input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.option:focus-within{outline:2px solid #a2b19b;outline-offset:2px}
+.option-copy{display:block;min-width:0}
+.option-title{display:block;font-size:13px;font-weight:600}
+.option-detail{display:block;font-size:11px;color:#707970;margin:2px 0 0;font-weight:400;line-height:1.8}
+.option.selected .option-detail{color:#61725f}
+.notes-button,.select-all{border:0;background:transparent;color:var(--green-dark);padding:8px 0 2px;font-size:12px;font-weight:600;display:inline-flex;gap:6px;align-items:center}
+.notes-button:hover,.select-all:hover{color:#1f3825;text-decoration:underline}
+.notes-button span:first-child{font-size:17px;line-height:1}
+.note-wrap{margin-top:10px}
+textarea{display:block;width:100%;resize:vertical;min-height:86px;border:1px solid #d5dbd2;border-radius:11px;background:#fbfcf9;color:var(--ink);padding:11px 13px;font-size:13px;line-height:1.8}
+textarea::placeholder{color:#90988c}
+.question.invalid .options,.question.invalid textarea{border-radius:12px;outline:1.5px solid var(--danger);outline-offset:3px}
+.error-text{font-size:11px;color:var(--danger);margin:9px 0 0}
+.field-footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.global-note{min-height:107px;margin-top:12px}
+.actions{display:flex;justify-content:space-between;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px 21px;margin-bottom:15px}
+.action-right,.action-left{display:flex;align-items:center;gap:10px}
+.btn{border:0;border-radius:10px;font-weight:700;padding:12px 19px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:13px;white-space:nowrap;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--green-dark);color:#fff}
+.btn.primary:hover{background:#27452d}
+.btn.secondary{background:#fff;border:1px solid #dce1d9;color:var(--ink2)}
+.btn.secondary:hover{background:#f1f5ed}
+.btn.ghost{background:transparent;color:#737c70;padding-inline:4px;font-weight:400}
+.action-caption{font-size:11px;color:var(--muted)}
+.footer-note{font-size:11px;color:var(--muted);text-align:center;margin:15px 0 22px}
+.review-block{padding:13px 0;border-bottom:1px solid var(--line)}
+.review-block:last-child{border-bottom:0}
+.review-label{font-weight:700;color:var(--ink);font-size:13px}
+.review-answer{color:#4a584a;font-size:13px;white-space:pre-wrap;margin:3px 0;overflow-wrap:anywhere}
+.review-notes{font-size:12px;color:#6a7469;white-space:pre-wrap;overflow-wrap:anywhere}
+.review-section{margin-bottom:23px}
+.review-section h3{font-size:15px;color:var(--green-dark);margin:15px 0 2px}
+.review-section-head{display:flex;justify-content:space-between;align-items:center}
+.edit-btn{border:1px solid var(--line);background:white;border-radius:8px;color:var(--green-dark);font-size:11px;padding:4px 10px}
+.notice{background:var(--celadon);font-size:12px;color:var(--green-dark);border-radius:12px;padding:12px 16px;margin-bottom:18px}
+.success-box{padding:38px;text-align:center}
+.success-icon{display:grid;place-items:center;margin:0 auto 14px;background:var(--celadon);color:var(--green-dark);width:60px;height:60px;border-radius:50%;font-size:26px}
+.success-box h2{font-size:25px;margin:5px 0}
+.success-box p{color:var(--muted);margin:0 0 18px}
+.success-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+@media(min-width:1000px){.sidebar{min-height:650px;height:calc(100vh - 52px);max-height:940px}}
+@media(max-width:1000px){.shell{grid-template-columns:246px minmax(0,1fr);padding:20px;gap:16px}.sidebar{padding:20px;min-height:620px}.hero,.section{padding:23px}.options{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column;gap:12px}.time-tag{align-self:auto}.step-count{display:none}}
+@media(max-width:700px){.shell{display:block;padding:11px}.sidebar{position:static;height:auto;min-height:0;max-height:none;padding:15px 16px;border-radius:17px;margin-bottom:14px}.brand{padding:0 0 12px}.brand-mark{width:34px;height:34px;font-size:18px}.brand-name{font-size:17px}.brand-sub{font-size:9px}.project{display:none}.step-list{display:flex;gap:5px;overflow:auto;padding:10px 0 0;justify-content:space-between}.step-link{width:auto;min-width:55px;flex:1;gap:4px;flex-direction:column;text-align:center;padding:6px 3px 5px;justify-content:flex-start}.step-index{width:26px;height:26px;font-size:10px}.step-label{font-size:9px;line-height:1.6}.sidebar-bottom{padding:10px 0 0}.progress-track{margin-top:5px;height:4px}.sidebar-note{display:none}.progress-info{font-size:10px}.progress-info strong{font-size:10px}.topbar{margin:0 0 10px;gap:5px;flex-wrap:wrap}.preview-indicator{font-size:10px}.mode-switch button{font-size:10px;padding:6px 8px}.hero{padding:20px 17px;border-radius:17px;margin-bottom:12px}.hero h1{font-size:25px;line-height:1.7}.hero p{font-size:12px}.time-tag{font-size:10px}.section{padding:19px 15px;border-radius:16px;margin-bottom:12px}.section-title{font-size:18px}.section-number{width:36px;height:36px;font-size:13px}.section-desc{font-size:11px}.section-head{padding-bottom:15px;gap:10px}.question-head{font-size:14px}.question{padding-top:19px}.question+.question{margin-top:18px}.option{padding:11px;min-height:51px}.actions{padding:12px;gap:8px;flex-wrap:wrap}.action-caption{display:none}.btn{font-size:12px;padding:10px 14px}.btn.ghost{font-size:11px}.footer-note{font-size:10px}.success-box{padding:22px 14px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+.respondent-panel{margin:22px 0 28px;border:1px solid #dce5d9;border-radius:15px;background:#f5f8f3;padding:19px 20px}
+.respondent-panel h3{font-size:16px;margin:0 0 5px;color:var(--green-dark)}
+.respondent-panel>p{font-size:12px;color:var(--muted);margin:0 0 14px}
+.respondent-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.respondent-grid label{font-weight:600;font-size:12px;display:flex;flex-direction:column;gap:5px}
+.respondent-grid input{font:inherit;border:1px solid #cdd8ca;background:white;border-radius:9px;padding:11px 12px;color:var(--ink);width:100%;min-width:0}
+.respondent-grid input[aria-invalid=true]{border-color:var(--danger)}
+.field-required,.field-optional{font-size:10px;font-weight:400;color:var(--muted);display:inline}
+@media(max-width:700px){.respondent-grid{grid-template-columns:1fr}.respondent-panel{padding:16px}}
+
+.contact-panel{max-width:620px;margin:24px auto 0;border:1px solid #dce5d9;background:#f5f8f3;border-radius:16px;padding:20px;text-align:right}
+.contact-panel h3{font-size:16px;color:var(--green-dark);margin:0 0 6px}.contact-panel p{margin:0 0 13px;font-size:12px}
+.contact-fields{display:grid;gap:8px}.contact-item{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1px solid #dce5d9;padding:11px 13px;border-radius:10px;overflow-wrap:anywhere}
+.contact-item span{font-weight:600;font-size:12px;color:#455448}.contact-item a,.contact-item .contact-value{font-size:13px;color:var(--green-dark);direction:ltr;text-decoration:none;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+.contact-item a:hover{text-decoration:underline}
+@media(max-width:550px){.contact-item{display:grid;gap:4px}.contact-item a,.contact-item .contact-value{text-align:right}.contact-panel{padding:14px}}
+</style>
+<!-- Embedded subset of Noto Sans Arabic; Copyright Google LLC and Google Inc. 2010–2020. SIL Open Font License 1.1. PREAMBLE
+ .
+ The goals of the Open Font License (OFL) are to stimulate
+ worldwide development of collaborative font projects,
+ to support the font creation efforts
+ of academic and linguistic communities,
+ and to provide a free and open framework
+ in which fonts may be shared and improved
+ in partnership with others.
+ .
+ The OFL allows the licensed fonts to be used, studied,
+ modified and redistributed freely
+ as long as they are not sold by themselves.
+ The fonts, including any derivative works,
+ can be bundled, embedded,
+ redistributed and/or sold with any software
+ provided that any reserved names are not used
+ by derivative works.
+ The fonts and derivatives, however,
+ cannot be released under any other type of license.
+ The requirement for fonts to remain under this license
+ does not apply to any document
+ created using the fonts or their derivatives.
+ .
+ DEFINITIONS
+ .
+ "Font Software" refers to the set of files
+ released by the Copyright Holder(s) under this license
+ and clearly marked as such.
+ This may include source files, build scripts and documentation.
+ .
+ "Reserved Font Name" refers to any names specified as such
+ after the copyright statement(s).
+ .
+ "Original Version" refers to the collection
+ of Font Software components
+ as distributed by the Copyright Holder(s).
+ .
+ "Modified Version" refers to any derivative
+ made by adding to, deleting, or substituting - -
+ in part or in whole - -
+ any of the components of the Original Version,
+ by changing formats
+ or by porting the Font Software to a new environment.
+ .
+ "Author" refers to any designer, engineer, programmer,
+ technical writer or other person
+ who contributed to the Font Software.
+ .
+ PERMISSION & CONDITIONS
+ .
+ Permission is hereby granted, free of charge,
+ to any person obtaining a copy of the Font Software,
+ to use, study, copy, merge, embed, modify, redistribute,
+ and sell modified and unmodified copies of the Font Software,
+ subject to the following conditions:
+ .
+ 1) Neither the Font Software nor any of its individual components,
+ in Original or Modified Versions,
+ may be sold by itself.
+ .
+ 2) Original or Modified Versions of the Font Software
+ may be bundled, redistributed and/or sold with any software,
+ provided that each copy contains the above copyright notice
+ and this license.
+ These can be included either as stand-alone text files,
+ human-readable headers or in the appropriate
+ machine-readable metadata fields within text or binary files
+ as long as those fields can be easily viewed by the user.
+ .
+ 3) No Modified Version of the Font Software may use
+ the Reserved Font Name(s)
+ unless explicit written permission is granted
+ by the corresponding Copyright Holder.
+ This restriction only applies to the primary font name
+ as presented to the users.
+ .
+ 4) The name(s) of the Copyright Holder(s)
+ or the Author(s) of the Font Software
+ shall not be used to promote,
+ endorse or advertise any Modified Version,
+ except to acknowledge the contribution(s)
+ of the Copyright Holder(s) and the Author(s)
+ or with their explicit written permission.
+ .
+ 5) The Font Software,
+ modified or unmodified, in part or in whole,
+ must be distributed entirely under this license,
+ and must not be distributed under any other license.
+ The requirement for fonts to remain under this license
+ does not apply to any document
+ created using the Font Software.
+ .
+ TERMINATION
+ .
+ This license becomes null and void
+ if any of the above conditions are not met.
+ .
+ DISCLAIMER
+ .
+ THE FONT SOFTWARE IS PROVIDED "AS IS",
+ WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+ INCLUDING BUT NOT LIMITED TO
+ ANY WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+ OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT.
+ IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE
+ FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ INCLUDING ANY GENERAL, SPECIAL, INDIRECT,
+ INCIDENTAL, OR CONSEQUENTIAL DAMAGES,
+ WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ ARISING FROM, OUT OF THE USE OR INABILITY TO USE
+ THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+<div class="brand"><div class="brand-mark" aria-hidden="true">K</div><div><div class="brand-name">KAHRAMAN</div><div class="brand-sub">متجر كهرمان للأزياء</div></div></div>
+<div class="project"><h2>إعادة تصميم<br>المتجر الإلكتروني</h2><p>مرحلة اكتشاف المتطلبات وتحديد نطاق العمل.</p></div>
+<nav class="step-list" id="stepList" aria-label="أقسام الاستبيان"></nav>
+<div class="sidebar-bottom"><div class="progress-info"><span>اكتمال الإجابات المطلوبة</span><strong id="progressText">٠٪</strong></div><div class="progress-track" role="progressbar" aria-label="اكتمال الاستبيان" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack"><div class="progress-fill" id="progressFill"></div></div><p class="sidebar-note">يمكنكم العودة إلى أي قسم وتعديل إجاباتكم.</p></div>
+</aside>
+<main class="main">
+<div class="topbar"><div class="preview-indicator">نسخة للمراجعة · الإرسال غير مفعل</div><div class="mode-switch" role="group" aria-label="طريقة عرض الأسئلة"><button type="button" id="modeAll" class="active" aria-pressed="true">كل الأسئلة</button><button type="button" id="modeSteps" aria-pressed="false">خطوة بخطوة</button></div></div>
+<section class="hero">
+<div class="hero-content"><div class="kicker">استبيان المشروع</div><h1>لنحدد معًا ملامح كهرمان الجديدة.</h1><p>اختاروا ما يناسب رؤيتكم للمتجر، وأضيفوا أي ملاحظات ترغبون في توضيحها. سيعتمد فريق التصميم إجاباتكم لتحديد نطاق العمل والتكلفة والمدة. المشروع يشمل ملفات التصميم فقط، والتنفيذ البرمجي من طرفكم.</p></div>
+<div class="time-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> ٥–٨ دقائق تقريبًا</div>
+</section>
+<form id="discoveryForm" novalidate>
+<div id="sections"></div>
+<section class="section hidden" id="review" aria-labelledby="reviewHeading"></section>
+<section class="section hidden success-box" id="success" aria-live="polite"></section>
+<div class="actions" id="actions">
+<div class="action-right"><button class="btn secondary hidden" type="button" id="backBtn">السابق</button><button class="btn ghost" id="resetBtn" type="button">مسح الإجابات</button></div>
+<div class="action-left"><span class="action-caption" id="actionCaption">يمكنكم مراجعة إجاباتكم قبل الإرسال</span><button type="button" class="btn primary" id="nextBtn">مراجعة الإجابات <span aria-hidden="true">←</span></button></div>
+</div>
+</form>
+<p class="footer-note">الإجابات تُحفظ على هذا الجهاز فقط أثناء المعاينة. لن تُرسل إلى أي خادم.</p>
+</main>
+</div>
+<script>
+'use strict';
+const PROJECT = 'kahraman-redesign';
+const SCHEMA_VERSION = 3;
+const IS_LIVE = /^https?:$/.test(window.location.protocol);
+const SUBMIT_ENDPOINT = IS_LIVE ? '/api/submit' : null;
+const STORAGE_KEY = PROJECT + '-discovery-v' + SCHEMA_VERSION + (IS_LIVE ? '-live' : '-preview');
+const LEGACY_STORAGE_KEY = PROJECT + '-discovery-v2' + (IS_LIVE ? '-live' : '-preview');
+const makeResponseId = () => globalThis.crypto?.randomUUID?.() || 'draft-' + Date.now() + '-' + Math.random().toString(36).slice(2);
+let responseId = makeResponseId();
+const sections = [
+{id:'vision',title:'الهدف والهوية',short:'الهدف والهوية',desc:'ما الذي تريدون تحقيقه من إعادة التصميم؟',questions:[
+{id:'goal',title:'ما الهدف الأساسي من التصميم الجديد؟',type:'single',required:true,options:[
+['visual','تحديث الشكل فقط','المحافظة على هيكل المتجر وطريقة الاستخدام كما هما.'],
+['ux','تحديث الشكل وتحسين تجربة التسوق','تسهيل التصفح والشراء مع الحفاظ على الوظائف الحالية.'],
+['restructure','إعادة التفكير في تجربة المتجر','السماح بتغيير ترتيب الصفحات ومسارات الاستخدام.'],
+['recommend','تفويض فريق التصميم باقتراح الاتجاه الأنسب','يقترح فريق التصميم الاتجاه بعد تحليل المتجر.']]},
+{id:'reference',title:'ما الذي أعجبكم في تصميم منصة تأسيس؟',type:'multi',required:true,desc:'يمكنكم اختيار أكثر من عنصر.',options:[
+['layout','تنظيم الواجهات والمساحات البيضاء'],
+['type','الخطوط والعناوين الكبيرة'],
+['images','طريقة عرض الصور والمحتوى'],
+['shapes','شكل البطاقات والأزرار والحواف'],
+['colors','الألوان والأسلوب البصري'],
+['overall','الأسلوب العام، دون عنصر محدد']]},
+{id:'identity',title:'كيف تريدون التعامل مع الهوية البصرية لكهرمان؟',type:'single',required:true,options:[
+['preserve','الحفاظ على الهوية الحالية','الإبقاء على الشعار والألوان والخطوط المعتمدة.'],
+['refresh','تطوير الأسلوب مع الحفاظ على الشعار','السماح لفريق التصميم باقتراح ألوان وخطوط جديدة.'],
+['tasis','تطوير أسلوب بصري قريب من تصميم تأسيس','الاستفادة من الأسلوب البصري لتأسيس بما يلائم متجر كهرمان وهويته.'],
+['new','دراسة هوية بصرية جديدة','يُناقش هذا كنطاق إضافي مستقل إذا لزم الأمر.'],
+['recommend','تفويض فريق التصميم باقتراح الاتجاه الأنسب']]}
+]},
+{id:'scope',title:'نطاق الصفحات',short:'الصفحات',desc:'حددوا مجموعات الصفحات المراد إعادة تصميمها، وليس عدد المنتجات.',questions:[
+{id:'pages',title:'ما مجموعات الصفحات المطلوب تصميمها؟',type:'multi',required:true,selectAll:true,desc:'كل مجموعة تشمل قالبًا أو عدة شاشات حسب الحاجة، وتُحصر بدقة قبل التسعير.',options:[
+['home','الصفحة الرئيسية','الأقسام، المجموعات، المنتجات المميزة وآراء العملاء.'],
+['catalog','الأقسام وقوائم المنتجات','البحث، الفلاتر، الترتيب، العروض ونتائج البحث.'],
+['product','تفاصيل المنتج','الصور، الوصف، السعر، خيارات القياس ودليل المقاسات.'],
+['checkout','السلة وإتمام الطلب','العنوان، خيارات الشحن والدفع وتأكيد الطلب.'],
+['auth','تسجيل الدخول والحساب الجديد','تسجيل الدخول واستعادة كلمة المرور.'],
+['account','حساب المتسوق','البيانات الشخصية، الطلبات، تفاصيل الطلب والعناوين.'],
+['info','الصفحات التعريفية والمساعدة','التواصل، الأسئلة الشائعة وسياسات المتجر.'],
+['shared','العناصر المشتركة والنوافذ','التنقل، الترويسة والتذييل، اختيار اللغة والعملة والنوافذ والحالات.']]},
+{id:'admin',title:'هل يشمل المطلوب واجهات أخرى غير واجهات التسوق؟',type:'single',required:true,options:[
+['store','واجهات المتجر للمتسوقين فقط','لا تشمل لوحة الإدارة أو تطبيقًا منفصلًا.'],
+['admin','إضافة تصميم لوحة الإدارة','نطاق إضافي يُحصر ويُسعّر بصورة مستقلة.'],
+['other','هناك واجهات أخرى','يرجى توضيحها في الملاحظة.'],
+['unsure','لم يتم تحديد ذلك بعد']]}
+]},
+{id:'shopping',title:'الوظائف وتجربة الشراء',short:'تجربة الشراء',desc:'للتأكد من أن التصميم الجديد يناسب طريقة عمل المتجر.',questions:[
+{id:'features',title:'هل ترغبون في الاحتفاظ بخصائص المتجر الحالية؟',type:'single',required:true,options:[
+['keep','نعم، الاحتفاظ بكل الوظائف الحالية','تحسين طريقة عرضها واستخدامها دون إضافة وظائف.'],
+['modify','إضافة أو تعديل أو حذف بعض الوظائف','يرجى توضيح الوظائف المطلوب تغييرها في الملاحظات.'],
+['suggest','تفويض فريق التصميم باقتراح تحسينات','تعرض المقترحات عليكم لاعتمادها قبل إدراجها في النطاق.']]},
+{id:'measurements',title:'كيف تريدون عرض خيارات المقاسات والتفصيل؟',type:'single',required:true,desc:'المتجر يبيع منتجات تتطلب اختيار مقاس وقد تسمح بإضافة قياسات وملاحظات.',options:[
+['keep','الحفاظ على الخيارات الحالية','عرض المقاسات ودليل القياسات والملاحظات بصورة أوضح.'],
+['simplify','تبسيط تجربة اختيار المقاس','إعادة تنظيم الطريقة مع الحفاظ على الإمكانات الحالية.'],
+['change','تغيير طريقة اختيار وتخصيص المقاسات','يرجى توضيح التغييرات المطلوبة في الملاحظات.'],
+['not_needed','لا تغيير مطلوب في هذا الجزء']]},
+{id:'checkout_flow',title:'كيف تريدون التعامل مع السلة وإتمام الطلب؟',type:'single',required:true,options:[
+['same','نفس خطوات الشراء الموجودة','إعادة التصميم البصري دون تغيير الخطوات.'],
+['optimize','تحسين وتبسيط خطوات الشراء','اقتراح تنظيم أفضل للدفع والشحن والعنوان وتأكيد الطلب.'],
+['changes','تغييرات محددة في خطوات الشراء','يرجى توضيحها في الملاحظات.'],
+['outside','ليست ضمن النطاق المطلوب']]},
+{id:'currency',title:'هل ترغبون في الإبقاء على خيار تغيير العملة؟',type:'single',required:true,options:[
+['keep','نعم، الاحتفاظ بالعملات المتاحة'],
+['change','نعم، مع تغيير أو تبسيط واجهة الاختيار'],
+['remove','لا، الاكتفاء بعملة واحدة (إزالة الاختيار)'],
+['unsure','يُحدد بالتنسيق مع فريقكم البرمجي']]}
+]},
+{id:'platform',title:'الأجهزة واللغات',short:'الأجهزة واللغات',desc:'تحديد نسخ التصميم وأي قيود للتنفيذ البرمجي.',questions:[
+{id:'devices',title:'ما الأجهزة التي يجب أن يشملها التصميم؟',type:'single',required:true,options:[
+['desktop_mobile','الكمبيوتر والجوال','تصميم متجاوب لنسختي الموقع.'],
+['all','الكمبيوتر والجوال والتابلت','إضافة تصميم مستقل للأجهزة اللوحية.'],
+['desktop','الكمبيوتر فقط'],
+['mobile','الجوال فقط']]},
+{id:'languages',title:'ما اللغات المطلوبة في ملفات التصميم؟',type:'single',required:true,options:[
+['both','العربية والإنجليزية','تصميم يدعم اتجاهي الكتابة من اليمين واليسار.'],
+['arabic','العربية فقط'],
+['english','الإنجليزية فقط'],
+['other','لغات أخرى','يرجى توضيحها في الملاحظات.']]},
+{id:'constraints',title:'هل توجد قيود تقنية يجب مراعاتها في التصميم؟',type:'single',required:true,desc:'مثل نظام إدارة المتجر الحالي أو قيود القالب أو الدفع والشحن.',options:[
+['strict','يجب الالتزام بالهيكل والإمكانات الحالية'],
+['flexible','يمكن تعديل الهيكل بالتنسيق مع فريقكم البرمجي'],
+['unknown','يلزم الرجوع إلى فريقكم البرمجي','يرسل فريقكم البرمجي القيود إلى فريق التصميم قبل اعتماد التصاميم.']]}
+]},
+{id:'delivery',title:'التسليم والموعد',short:'التسليم',desc:'تحديد ما يلزم لتسليم التصميم لفريقكم.',questions:[
+{id:'assets',title:'ما المواد البصرية التي سيتلقاها فريق التصميم؟',type:'single',required:true,options:[
+['current','الصور والنصوص والشعار الحالية'],
+['new_assets','صور ونصوص أو مواد جديدة يوفرها فريقكم'],
+['mix','استخدام المواد الحالية مع إضافة مواد جديدة يوفرها فريقكم'],
+['assistance','طلب مساعدة فريق التصميم في إعداد المواد أو المحتوى','تُحدد الخدمة الإضافية بصورة مستقلة.']]},
+{id:'deliverables',title:'هل تحتاجون إلى مخرجات إضافية بجانب ملف Figma؟',type:'multi',required:false,desc:'يشمل التسليم الأساسي ملفًا قابلًا للتعديل، جميع الشاشات المتفق عليها، المكونات الأساسية والحالات اللازمة للتنفيذ.',options:[
+['prototype','نموذج تفاعلي لمسارات الاستخدام الرئيسية'],
+['system','نظام تصميم موسّع وموثق'],
+['handoff','جلسة تسليم بين فريق التصميم وفريقكم البرمجي'],
+['none','التسليم الأساسي يكفي']],exclusive:'none'},
+{id:'deadline',title:'هل يوجد موعد محدد لتسليم التصميم؟',type:'single',required:true,options:[
+['flexible','لا يوجد موعد محدد','يقدّر فريق التصميم المدة حسب النطاق.'],
+['specific','نعم، يوجد موعد أو فترة مستهدفة','يرجى كتابة التاريخ أو المدة في الملاحظات.'],
+['urgent','البدء والتسليم بأقرب وقت ممكن']]},
+{id:'extra',title:'هل توجد ملاحظات أو متطلبات أخرى؟',type:'text',required:false,placeholder:'أي مشكلة لاحظتموها في المتجر، صفحات إضافية، مواقع مرجعية، أو تفاصيل ترغبون في مراعاتها…'}
+]}
+];
+const questions=sections.flatMap(s=>s.questions);
+const required=questions.filter(q=>q.required);
+const byId=Object.fromEntries(questions.map(q=>[q.id,q]));
+let answers={},notes={},respondent={name:'',company:''},mode=IS_LIVE?'steps':'all',stage=0,view='form',storageWorking=true,restored=false;
+try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||localStorage.getItem(LEGACY_STORAGE_KEY)||'null');if(saved&&(saved.version===SCHEMA_VERSION||saved.version===2)){restored=true;answers=saved.answers||{};notes=saved.notes||{};respondent={name:typeof saved.respondent?.name==='string'?saved.respondent.name.slice(0,120):'',company:typeof saved.respondent?.company==='string'?saved.respondent.company.slice(0,160):''};if(saved.mode==='steps'||saved.mode==='all')mode=saved.mode;if(Number.isInteger(saved.stage)&&saved.stage>=0&&saved.stage<sections.length)stage=saved.stage;if(saved.view==='review')view='review';responseId=typeof saved.responseId==='string'?saved.responseId:responseId;for(const q of questions){if(q.type==='single'&&!q.options.some(o=>o[0]===answers[q.id]))delete answers[q.id];if(q.type==='multi')answers[q.id]=(Array.isArray(answers[q.id])?answers[q.id]:[]).filter(v=>q.options.some(o=>o[0]===v));if(q.type==='text'&&typeof answers[q.id]!=='string')delete answers[q.id];if(typeof notes[q.id]!=='string')delete notes[q.id];}}}catch(e){storageWorking=false}
+const $=id=>document.getElementById(id);
+const ar=n=>Number(n).toLocaleString('ar-EG');
+const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const answered=q=>q.type==='multi'?Array.isArray(answers[q.id])&&answers[q.id].length>0:typeof answers[q.id]==='string'&&answers[q.id].trim()!=='';
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({version:SCHEMA_VERSION,answers,notes,responseId,respondent,mode,stage,view}));storageWorking=true;document.querySelector('.preview-indicator').textContent='تم حفظ المسودة تلقائيًا';}catch(e){storageWorking=false;document.querySelector('.footer-note').textContent='الحفظ المحلي غير متاح في هذا المتصفح. يرجى إكمال الاستبيان قبل إغلاق الصفحة.'}}
+function renderQuestion(q){
+ const header='<legend class="question-head"><span>'+esc(q.title)+'</span>'+(q.required?'<span class="required-marker" aria-label="مطلوب" title="مطلوب"></span>':'')+'<span class="type-label">'+(q.type==='multi'?'يمكن اختيار أكثر من إجابة':q.type==='text'?'اختياري':q.required?'اختاروا إجابة واحدة':'اختياري')+'</span></legend>';
+ const desc=q.desc?'<p class="qdesc">'+esc(q.desc)+'</p>':'';
+ if(q.type==='text')return '<fieldset class="question" id="q-'+q.id+'">'+header+desc+'<textarea class="global-note" aria-label="'+esc(q.title)+'" data-text="'+q.id+'" placeholder="'+esc(q.placeholder)+'" maxlength="3000">'+esc(answers[q.id]||'')+'</textarea></fieldset>';
+ const optionHtml=q.options.map(o=>{
+ const checked=q.type==='multi'?(answers[q.id]||[]).includes(o[0]):answers[q.id]===o[0];
+ return '<label class="option '+(q.type==='multi'?'checkbox ':'')+(checked?'selected':'')+'"><input type="'+(q.type==='multi'?'checkbox':'radio')+'" name="'+q.id+'" value="'+o[0]+'" '+(checked?'checked':'')+'><span class="indicator" aria-hidden="true"></span><span class="option-copy"><span class="option-title">'+esc(o[1])+'</span>'+(o[2]?'<span class="option-detail">'+esc(o[2])+'</span>':'')+'</span></label>';
+ }).join('');
+ const hasNote=!!notes[q.id];
+ return '<fieldset class="question" id="q-'+q.id+'">'+header+desc+'<div class="options">'+optionHtml+'</div><div class="field-footer"><button type="button" class="notes-button" data-note="'+q.id+'" aria-expanded="'+hasNote+'"><span aria-hidden="true">'+(hasNote?'−':'+')+'</span> '+(hasNote?'إخفاء الملاحظة':'إضافة ملاحظة')+'</button>'+(q.selectAll?'<button type="button" class="select-all" data-all="'+q.id+'">اختيار كل المجموعات</button>':'')+'</div><div class="note-wrap '+(hasNote?'':'hidden')+'" id="note-'+q.id+'"><textarea aria-label="ملاحظات: '+esc(q.title)+'" data-notes-input="'+q.id+'" placeholder="أضيفوا تفاصيل أو توضيحات إن لزم…" maxlength="2000">'+esc(notes[q.id]||'')+'</textarea></div><p class="error-text hidden" role="alert">يرجى اختيار إجابة للمتابعة.</p></fieldset>';
+}
+function renderSections(){
+ $('sections').innerHTML=sections.map((s,i)=>'<section class="section" id="section-'+s.id+'" aria-labelledby="section-title-'+s.id+'"><header class="section-head"><div class="section-number" aria-hidden="true">'+ar(i+1)+'</div><div><h2 class="section-title" id="section-title-'+s.id+'">'+esc(s.title)+'</h2><p class="section-desc">'+esc(s.desc)+'</p></div></header>'+s.questions.map(renderQuestion).join('')+'</section>').join('');
+}
+function updateProgress(){
+ const done=required.filter(answered).length,percent=Math.round(done/required.length*100);
+ $('progressText').textContent=ar(percent)+'٪';$('progressFill').style.width=percent+'%';$('progressTrack').setAttribute('aria-valuenow',percent);
+ $('stepList').innerHTML=sections.map((s,i)=>{const req=s.questions.filter(q=>q.required),n=req.filter(answered).length,complete=n===req.length;return '<button type="button" class="step-link '+(stage===i&&view==='form'?'active ':'')+(complete?'complete':'')+'" data-step="'+i+'" '+(stage===i&&view==='form'?'aria-current="step"':'')+'><span class="step-index">'+(complete?'✓':ar(i+1))+'</span><span class="step-label">'+esc(s.short)+'</span><span class="step-count">'+ar(n)+' / '+ar(req.length)+'</span></button>'}).join('');
+}
+function updateOptions(q){
+ const el=$('q-'+q.id);
+ el.querySelectorAll('input').forEach(input=>{input.checked=q.type==='multi'?(answers[q.id]||[]).includes(input.value):answers[q.id]===input.value;input.closest('.option').classList.toggle('selected',input.checked)});
+ const all=el.querySelector('[data-all]');if(all)all.textContent=(answers[q.id]||[]).length===q.options.length?'إلغاء اختيار الكل':'اختيار كل المجموعات';
+ if(answered(q)){el.classList.remove('invalid');el.querySelector('.error-text')?.classList.add('hidden')}
+}
+function showView(scroll=false,persist=true){
+ const form=view==='form', review=view==='review', success=view==='success';
+ $('sections').classList.toggle('hidden',!form);$('review').classList.toggle('hidden',!review);$('success').classList.toggle('hidden',!success);$('actions').classList.toggle('hidden',success);
+ sections.forEach((s,i)=>$('section-'+s.id).classList.toggle('hidden',mode==='steps'&&i!==stage));
+ $('modeAll').classList.toggle('active',mode==='all');$('modeSteps').classList.toggle('active',mode==='steps');
+ $('modeAll').setAttribute('aria-pressed',String(mode==='all'));$('modeSteps').setAttribute('aria-pressed',String(mode==='steps'));
+ $('backBtn').classList.toggle('hidden',!(review||(form&&mode==='steps'&&stage>0)));
+ $('resetBtn').classList.toggle('hidden',review);
+ if(review){$('nextBtn').innerHTML=SUBMIT_ENDPOINT?'إرسال الإجابات ←':'تجربة الإرسال ←';$('actionCaption').textContent=SUBMIT_ENDPOINT?'راجعوا الإجابات قبل إرسالها':'لن يتم إرسال أي بيانات في هذه المعاينة';renderReview()}
+ else{$('nextBtn').innerHTML=(mode==='steps'&&stage<sections.length-1?'التالي':'مراجعة الإجابات')+' <span aria-hidden="true">←</span>';$('actionCaption').textContent=mode==='steps'?'الخطوة '+ar(stage+1)+' من '+ar(sections.length):'يمكنكم مراجعة إجاباتكم قبل الإرسال'}
+ updateProgress();
+ if(persist&&view!=='success')save();
+ if(scroll)window.scrollTo({top:0,behavior:'smooth'});
+}
+function validate(qs){
+ const missing=qs.filter(q=>q.required&&!answered(q));
+ qs.forEach(q=>{const el=$('q-'+q.id);el.classList.toggle('invalid',missing.includes(q));el.querySelector('.error-text')?.classList.toggle('hidden',!missing.includes(q))});
+ if(!missing.length)return true;
+ const first=missing[0], idx=sections.findIndex(s=>s.questions.includes(first));
+ stage=idx;view='form';showView(false);requestAnimationFrame(()=>{$('q-'+first.id).scrollIntoView({behavior:'smooth',block:'center'});$('q-'+first.id).querySelector('input')?.focus({preventScroll:true})});return false;
+}
+function labelAnswer(q){if(!answered(q))return 'لم تتم الإجابة';if(q.type==='text')return answers[q.id];if(q.type==='multi')return q.options.filter(o=>answers[q.id].includes(o[0])).map(o=>o[1]).join('، ');return q.options.find(o=>o[0]===answers[q.id])?.[1]||'لم تتم الإجابة'}
+function renderReview(){
+ $('review').innerHTML='<header class="section-head"><span class="section-number">✓</span><div><h2 class="section-title" id="reviewHeading">مراجعة الإجابات</h2><p class="section-desc">يمكنكم تعديل أي إجابة قبل الإرسال.</p></div></header><div class="respondent-panel"><h3>بيانات مقدم الاستبيان</h3><p>يرجى كتابة الاسم قبل إرسال الإجابات، ويمكن إضافة اسم الشركة اختياريًا.</p><div class="respondent-grid"><label for="respondentName">الاسم <span class="field-required">مطلوب</span><input id="respondentName" data-respondent="name" type="text" maxlength="120" autocomplete="name" required placeholder="الاسم الكامل" value="'+esc(respondent.name)+'"></label><label for="respondentCompany">اسم الشركة <span class="field-optional">اختياري</span><input id="respondentCompany" data-respondent="company" type="text" maxlength="160" autocomplete="organization" placeholder="اسم الشركة" value="'+esc(respondent.company)+'"></label></div><p class="error-text hidden" id="respondentError" role="alert">يرجى إدخال اسم صحيح (حرفان على الأقل).</p></div>'+sections.map((s,i)=>'<div class="review-section"><div class="review-section-head"><h3>'+esc(s.title)+'</h3><button type="button" class="edit-btn" data-edit="'+i+'">تعديل</button></div>'+s.questions.map(q=>'<div class="review-block"><div class="review-label">'+esc(q.title)+'</div><p class="review-answer">'+esc(labelAnswer(q))+'</p>'+(notes[q.id]?.trim()?'<div class="review-notes">ملاحظة: '+esc(notes[q.id])+'</div>':'')+'</div>').join('')+'</div>').join('');
+}
+function buildPayload(){return {project:PROJECT,schemaVersion:SCHEMA_VERSION,responseId,respondent:{name:respondent.name.trim(),company:respondent.company.trim()},createdAt:new Date().toISOString(),responses:questions.map(q=>({questionId:q.id,answer:answers[q.id]??(q.type==='multi'?[]:null),note:(notes[q.id]||'').trim()}))}}
+function exportAnswers(){const blob=new Blob([JSON.stringify(buildPayload(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='kahraman-discovery-answers.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function appendContact(contact){
+ if(!contact?.enabled||!Array.isArray(contact.fields)||!contact.fields.length)return;
+ const panel=document.createElement('div');panel.className='contact-panel';
+ const title=document.createElement('h3');title.textContent='للتواصل مع فريق التصميم';panel.append(title);
+ const p=document.createElement('p');p.textContent='في حال وجود أي استفسار أو تفاصيل إضافية، يمكنكم التواصل عبر:';panel.append(p);
+ const list=document.createElement('div');list.className='contact-fields';
+ for(const field of contact.fields){
+  const item=document.createElement('div');item.className='contact-item';
+  const label=document.createElement('span');label.textContent=field.label;item.append(label);
+  let href='';const value=String(field.value||'');
+  if(field.type==='email'&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))href='mailto:'+value;
+  if(field.type==='whatsapp')href='https://wa.me/'+value.replace(/\D/g,'');
+  if(field.type==='phone')href='tel:+'+value.replace(/\D/g,'');
+  if(field.type==='url'){try{const u=new URL(value);if(u.protocol==='https:')href=u.href}catch{}}
+  const link=document.createElement(href?'a':'div');link.className='contact-value';link.textContent=value;
+  if(href){link.href=href;if(href.startsWith('https:')){link.target='_blank';link.rel='noopener noreferrer'}}
+  item.append(link);list.append(item);
+ }
+ panel.append(list);$('success').append(panel);
+}
+let submitting=false;
+async function finish(){
+ if(submitting)return;
+ if(!validate(required))return;
+ const nameInput=$('respondentName');
+ if(respondent.name.trim().length<2){$('respondentError').classList.remove('hidden');nameInput.setAttribute('aria-invalid','true');nameInput.focus();nameInput.scrollIntoView({behavior:'smooth',block:'center'});return;}
+ if(SUBMIT_ENDPOINT){
+ save();submitting=true;$('nextBtn').disabled=true;$('nextBtn').textContent='جارٍ الإرسال…';
+ try{const r=await fetch(SUBMIT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(buildPayload())});const result=await r.json().catch(()=>({}));if(!r.ok){throw Error('تعذر إرسال الإجابات. يرجى المحاولة مرة أخرى.');}if(result.ok!==true)throw Error('لم يتم تأكيد استلام الإجابات. يرجى المحاولة مرة أخرى.');try{localStorage.removeItem(STORAGE_KEY);localStorage.removeItem(LEGACY_STORAGE_KEY)}catch(e){};$('success').innerHTML='<div class="success-icon">✓</div><h2>تم إرسال إجاباتكم</h2><p>شكرًا لكم. سنراجع الإجابات لتحديد نطاق العمل.</p>';appendContact(result.contact);}
+ catch(e){alert(e.message+' يمكنكم إعادة المحاولة دون إعادة تعبئة النموذج.');return}
+ finally{submitting=false;$('nextBtn').disabled=false;$('nextBtn').textContent='إرسال الإجابات ←'}
+ }else{$('success').innerHTML='<div class="success-icon">✓</div><h2>اكتملت التجربة بنجاح</h2><p>هذه نسخة معاينة. لم تُرسل الإجابات إلى أي خادم. يمكنك تنزيلها أو العودة لتعديلها.</p><div class="success-actions"><button type="button" class="btn primary" id="downloadBtn">تنزيل الإجابات (JSON)</button><button type="button" class="btn secondary" id="editAgainBtn">تعديل الإجابات</button></div>'}
+ view='success';showView(true,false);if(IS_LIVE){document.querySelector('.preview-indicator').textContent='تم الإرسال بنجاح';$('modeAll').disabled=true;$('modeSteps').disabled=true;$('stepList').querySelectorAll('button').forEach(b=>b.disabled=true)}
+}
+if(IS_LIVE){
+ document.querySelector('.preview-indicator').textContent=restored?'تم استرجاع المسودة المحفوظة':'تُحفظ الإجابات تلقائيًا';
+ document.querySelector('.footer-note').textContent='تُحفظ المسودة على جهازكم، وتُرسل إلى فريق التصميم فقط عند الضغط على إرسال الإجابات.';
+}
+if(view==='review'&&!required.every(answered))view='form';
+renderSections();questions.filter(q=>q.type!=='text').forEach(updateOptions);showView(false,false);
+
+$('discoveryForm').addEventListener('submit',e=>e.preventDefault());
+$('discoveryForm').addEventListener('change',e=>{
+ const input=e.target;if(!input.matches('.option input'))return;const q=byId[input.name];if(!q)return;
+ if(q.type==='single')answers[q.id]=input.value;
+ else{let set=new Set(answers[q.id]||[]);if(input.checked){if(q.exclusive===input.value)set.clear();else if(q.exclusive)set.delete(q.exclusive);set.add(input.value)}else set.delete(input.value);answers[q.id]=Array.from(set)}
+ updateOptions(q);save();updateProgress();
+});
+$('discoveryForm').addEventListener('input',e=>{const t=e.target;if(t.dataset.respondent){respondent[t.dataset.respondent]=t.value;save();if(t.dataset.respondent==='name'&&t.value.trim().length>=2){$('respondentError')?.classList.add('hidden');t.removeAttribute('aria-invalid')}}else if(t.dataset.notesInput){notes[t.dataset.notesInput]=t.value;save()}else if(t.dataset.text){answers[t.dataset.text]=t.value;save();updateProgress()}});
+$('discoveryForm').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.note){const wrap=$('note-'+b.dataset.note),open=wrap.classList.toggle('hidden')===false;b.setAttribute('aria-expanded',String(open));b.innerHTML='<span aria-hidden="true">'+(open?'−':'+')+'</span> '+(open?'إخفاء الملاحظة':notes[b.dataset.note]?'عرض الملاحظة':'إضافة ملاحظة');if(open)wrap.querySelector('textarea').focus()}
+ if(b.dataset.all){const q=byId[b.dataset.all];answers[q.id]=(answers[q.id]||[]).length===q.options.length?[]:q.options.map(o=>o[0]);updateOptions(q);save();updateProgress()}
+ if(b.dataset.edit!==undefined){stage=Number(b.dataset.edit);view='form';showView(mode==='steps');if(mode==='all')$('section-'+sections[stage].id).scrollIntoView({behavior:'smooth'})}
+ if(b.id==='downloadBtn')exportAnswers();
+ if(b.id==='editAgainBtn'){view='form';showView(true)}
+});
+$('stepList').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(!b)return;stage=Number(b.dataset.step);view='form';showView(mode==='steps');if(mode==='all')$('section-'+sections[stage].id).scrollIntoView({behavior:'smooth'})});
+$('modeAll').addEventListener('click',()=>{mode='all';view='form';showView(true)});
+$('modeSteps').addEventListener('click',()=>{mode='steps';stage=0;view='form';showView(true)});
+$('backBtn').addEventListener('click',()=>{if(view==='review')view='form';else stage=Math.max(0,stage-1);showView(true)});
+$('nextBtn').addEventListener('click',()=>{if(view==='review'){finish();return}if(mode==='steps'&&stage<sections.length-1){if(validate(sections[stage].questions)){stage++;showView(true)}return}if(validate(required)){view='review';showView(true)}});
+$('resetBtn').addEventListener('click',()=>{if(!confirm('هل ترغبون في مسح جميع الإجابات والملاحظات؟'))return;answers={};notes={};respondent={name:'',company:''};responseId=makeResponseId();try{localStorage.removeItem(STORAGE_KEY);localStorage.removeItem(LEGACY_STORAGE_KEY)}catch(e){};renderSections();questions.filter(q=>q.type!=='text').forEach(updateOptions);stage=0;view='form';showView(true,false);document.querySelector('.preview-indicator').textContent=IS_LIVE?'تُحفظ الإجابات تلقائيًا':'نسخة للمراجعة · الإرسال غير مفعل'});
+</script>
+</body>
+</html>
