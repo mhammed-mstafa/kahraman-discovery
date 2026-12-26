@@ -166,7 +166,8 @@ textarea,.respondent-grid input{max-inline-size:100%;min-inline-size:0}
  html{scroll-padding-top:14px}
  body{font-size:14px}
  .shell{display:block;width:100%;padding:clamp(10px,3vw,20px);margin:0 auto;max-width:760px}
- .sidebar{position:static;width:100%;height:auto;min-height:0;max-height:none;margin-bottom:15px;padding:16px 18px;border-radius:18px;overflow:hidden}
+ /* Keep the absolute background decoration inside its clipped panel. */
+ .sidebar{position:relative;top:auto;width:100%;height:auto;min-height:0;max-height:none;margin-bottom:15px;padding:16px 18px;border-radius:18px;overflow:hidden}
  .sidebar .brand{padding:0 0 14px;gap:11px;min-width:0}
  .brand-mark{width:40px;height:40px;flex:none;font-size:22px}
  .brand-name{font-size:19px;letter-spacing:1.9px}
