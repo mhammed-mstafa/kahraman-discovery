@@ -32,27 +32,151 @@
 .settings-actions{display:flex;align-items:center;justify-content:space-between;margin-top:20px;gap:10px;flex-wrap:wrap}
 .settings-msg{font-size:12px;color:var(--green);margin-top:12px}
 @media(max-width:700px){.header-actions{gap:4px;justify-content:end}.header-actions .btn{font-size:10px;padding:7px 9px}.settings-panel{padding:16px}.field-row{grid-template-columns:1fr 1fr;gap:8px}.field-row label:nth-child(3){grid-column:1/-1}.remove{justify-self:start}}
+
+/* Administrative workspace */
+.ui-icon{width:20px;height:20px;flex:none;vertical-align:middle;display:inline-block}
+[data-icon]{display:inline-flex;align-items:center;justify-content:center;flex:none}
+.wrap{max-width:1500px;min-height:100vh;padding:24px;display:block}
+.workspace{min-width:0;max-width:1260px;margin:auto}
+.admin-sidebar,.mobile-menu,.workspace-heading,.drawer-overlay{display:none}
+body.authenticated .wrap{display:grid;grid-template-columns:248px minmax(0,1fr);gap:28px;align-items:start}
+body.authenticated .workspace{width:100%;max-width:none}
+body.authenticated .admin-sidebar{display:flex;position:sticky;top:24px;height:calc(100dvh - 48px);min-height:420px;flex-direction:column;padding:25px 17px 17px;background:var(--ink);color:#fff;border-radius:20px;overflow:hidden;isolation:isolate}
+.admin-sidebar:after{content:"";position:absolute;left:-80px;bottom:-72px;border:1px solid #dcd4b922;box-shadow:0 0 0 27px #ffffff08,0 0 0 55px #ffffff04;width:190px;height:190px;border-radius:50%;pointer-events:none;z-index:-1}
+.admin-sidebar .brand{padding:0 5px 24px;margin-bottom:23px;border-bottom:1px solid #ffffff16}
+.admin-sidebar .brandmark{border-color:#c6ad83;background:#353e36;flex:none}
+.admin-sidebar .brandname{color:#fff;font-size:18px;letter-spacing:1.8px}
+.admin-sidebar .subtitle{color:#b4bdb2;font-size:10px}
+.side-label{margin:0 12px 9px;color:#b6beb3;font-size:11px;font-weight:600}
+.side-nav{display:grid;gap:5px}
+.side-link{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#c7cfc4;text-align:right;border-radius:11px;padding:12px;min-height:48px;font-size:13px;font-weight:600;transition:background .18s ease,color .18s ease}
+.side-link .ui-icon{width:19px;height:19px}
+.side-link .nav-label{flex:1}
+.side-link:hover,.side-link:focus-visible{color:white;background:#ffffff0e}
+.side-link.active{color:#253126;background:#d9dfc8;box-shadow:0 3px 12px #00000012}
+.side-link.active .side-arrow{opacity:1}
+.side-arrow{opacity:0;color:#485c41}
+.sidebar-foot{margin-top:auto;padding-top:20px;border-top:1px solid #ffffff19}
+.sidebar-account{display:flex;align-items:center;gap:11px;padding:4px 9px 15px}
+.account-icon{display:grid;place-items:center;width:38px;height:38px;background:#ffffff12;border:1px solid #ffffff1e;color:#e0ddc7;border-radius:12px}
+.account-title{font-size:12px;font-weight:700}
+.account-sub{font-size:10px;color:#adb9ac}
+.logout-link{color:#d9c7c1}
+.logout-link:hover{color:#f9ded6;background:#ffffff0d}
+.close-drawer{display:none}
+.header{margin:0 0 25px;min-height:50px}
+body.authenticated .guest-brand{display:none}
+body.authenticated .workspace-heading{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px}
+.workspace-heading strong{color:var(--ink);font-weight:700}
+.workspace-heading .ui-icon{color:#839181;width:17px;height:17px}
+.top-actions{display:flex;align-items:center;gap:8px}
+.admin-tag{display:flex;align-items:center;gap:7px;font-size:11px;border:1px solid #dedfd6;background:#fbfaf6;border-radius:10px;padding:7px 10px;color:#60765c}
+.admin-tag .ui-icon{width:16px;height:16px}
+.btn,.remove{display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.55}
+.btn .ui-icon,.remove .ui-icon{width:17px;height:17px}
+.btn.primary .ui-icon{width:18px;height:18px}
+.login-body .btn{min-height:45px}
+.password-toggle{display:inline-flex;align-items:center;gap:4px}
+.password-toggle .ui-icon{width:16px;height:16px}
+.password-wrap .input{padding-inline-end:90px}
+.overview{margin-bottom:20px;padding:28px 29px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:20px;align-items:center;box-shadow:0 5px 20px #29342a04}
+.overview h1{font-size:clamp(24px,3vw,34px);letter-spacing:-.8px}
+.overview p{color:var(--muted)}
+.stat{display:flex;align-items:center;gap:14px;min-width:185px;padding:12px 15px;background:#f0f4ed;border:1px solid #e0e9dc;border-radius:14px;border-right:1px solid #e0e9dc}
+.stat .stat-icon{width:43px;height:43px;display:grid;place-items:center;background:white;border:1px solid #dce6d7;border-radius:13px;color:var(--green)}
+.stat strong{color:var(--green);font-size:29px;line-height:1.4}
+.stat span:not(.stat-icon){color:#657260}
+.panel,.settings-panel{border-radius:16px;box-shadow:0 5px 20px #29342a05}
+.toolbar{padding:18px 20px}
+.toolbar-controls{min-width:0}
+.search-wrap{display:flex;position:relative;align-items:center;min-width:0;max-width:280px}
+.search-wrap .ui-icon{pointer-events:none;position:absolute;right:11px;width:17px;height:17px;color:#788776}
+.search-wrap .search{padding-right:35px;max-width:none}
+tbody td:first-child{min-width:130px}
+tbody td:last-child{text-align:left}
+.client-info{display:flex;align-items:center;gap:10px}
+.client-icon{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:10px;background:#edf2eb;color:#617c5e}
+.client-icon .ui-icon{width:17px;height:17px}
+.empty-mark .ui-icon{width:25px;height:25px}
+#settingsMessage{min-height:20px}
+.remove:hover{background:#fbf0ef}
+.field-row input,.field-row select{min-height:40px}
+@media(max-width:950px){body.authenticated .wrap{grid-template-columns:218px minmax(0,1fr);gap:18px;padding:18px}body.authenticated .admin-sidebar{top:18px;height:calc(100dvh - 36px)}.admin-sidebar .brandname{font-size:16px}.admin-sidebar .brandmark{width:38px;height:38px}.stat{min-width:155px;gap:8px}.field-row{grid-template-columns:1fr 1fr;gap:10px}.field-row label:nth-child(3){grid-column:1/-1}.remove{justify-self:start}}
+@media(max-width:760px){
+ .wrap,body.authenticated .wrap{display:block;padding:13px}
+ body.authenticated .admin-sidebar{position:fixed;top:0;bottom:0;right:0;width:min(290px,85vw);height:100dvh;min-height:0;max-height:none;z-index:100;border-radius:0;padding:20px 16px 18px;transform:translateX(102%);transition:transform .23s ease;overflow:auto;visibility:hidden}
+ body.drawer-open .admin-sidebar{transform:translateX(0);visibility:visible}
+ body.drawer-open{overflow:hidden}
+ body.drawer-open .drawer-overlay{display:block;position:fixed;inset:0;border:0;padding:0;background:#18241fc4;z-index:99}
+ body.authenticated .mobile-menu,.close-drawer{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;border:1px solid var(--line);background:white;color:var(--green);border-radius:11px;padding:0}
+ .close-drawer{border-color:#ffffff18;background:#ffffff0b;color:white;width:32px;height:32px;margin-right:auto}
+ .header{min-height:43px;margin:0 0 15px;gap:9px}
+ .header .workspace-heading{font-size:11px;gap:5px;min-width:0}
+ .workspace-heading strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .top-actions{gap:6px}
+ .admin-tag{display:none}
+ .overview{padding:19px 16px;align-items:flex-start;gap:16px;flex-wrap:wrap}
+ .overview h1{font-size:25px}
+ .overview p{font-size:11px}
+ .stat{width:100%;justify-content:flex-start;padding:10px 12px}
+ .stat strong{font-size:27px}
+ .stat .stat-icon{width:36px;height:36px}
+ .stat .stat-icon .ui-icon{width:19px;height:19px}
+ .toolbar{padding:15px;align-items:stretch;flex-direction:column}
+ .search-wrap{flex:1;max-width:none;min-width:0}
+ .search-wrap .search{width:100%;font-size:16px}
+ .toolbar-controls{gap:7px}
+ .table-scroll{overflow:visible}
+ .table-scroll table,.table-scroll tbody{display:block;min-width:0;width:100%}
+ table thead{display:none}
+ tbody tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:13px 15px;gap:9px;border-bottom:1px solid #eef0eb}
+ tbody tr:last-child{border-bottom:0}
+ tbody td,tbody td:first-child{display:block;padding:0;border:0;min-width:0;white-space:normal;overflow-wrap:anywhere;font-size:12px}
+ tbody td.client-cell{grid-column:1/-1;font-size:14px}
+ tbody td.company:before,tbody td.time:before{content:attr(data-label);display:block;color:#849083;font-size:10px;margin-bottom:2px;font-weight:500}
+ tbody td:last-child{grid-column:1/-1;text-align:right;margin-top:2px}
+ tbody td:last-child .btn{width:100%;border:1px solid var(--line);background:#f8faf6;justify-content:space-between;padding:9px 12px}
+ .footer{padding:12px 13px;flex-wrap:wrap}
+ .field-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .settings-panel{padding:16px}
+ .settings-actions .btn{min-height:42px}
+ .field-row .input,.field-row select{font-size:16px}
+ .login-layout{min-height:calc(100dvh - 100px)}
+}
+@media(prefers-reduced-motion:reduce){.admin-sidebar,.side-link{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="header"><div class="brand"><div class="brandmark" aria-hidden="true">K</div><div><div class="brandname">KAHRAMAN</div><div class="subtitle">إدارة استبيان إعادة التصميم</div></div></div><div class="header-actions"><button id="navList" class="btn secondary hidden" type="button">الإرسالات</button><button id="navSettings" class="btn secondary hidden" type="button">إعدادات التواصل</button><button id="logout" class="btn secondary hidden" type="button">تسجيل الخروج</button></div></header>
+<button class="drawer-overlay" id="drawerOverlay" type="button" aria-label="إغلاق القائمة"></button>
+<aside class="admin-sidebar" id="adminSidebar" aria-label="القائمة الرئيسية">
+ <div class="brand"><div class="brandmark" aria-hidden="true">K</div><div><div class="brandname">KAHRAMAN</div><div class="subtitle">إدارة استبيان إعادة التصميم</div></div><button id="closeDrawer" class="close-drawer" type="button" aria-label="إغلاق القائمة"><span data-icon="X"></span></button></div>
+ <p class="side-label">إدارة الاستبيان</p>
+ <nav class="side-nav" aria-label="التنقل الإداري">
+  <button id="navList" class="side-link active" type="button" aria-current="page"><span data-icon="Inbox"></span><span class="nav-label">الإرسالات</span><span class="side-arrow" data-icon="ChevronLeft"></span></button>
+  <button id="navSettings" class="side-link" type="button"><span data-icon="Settings2"></span><span class="nav-label">إعدادات التواصل</span><span class="side-arrow" data-icon="ChevronLeft"></span></button>
+ </nav>
+ <div class="sidebar-foot"><div class="sidebar-account"><div class="account-icon" data-icon="ShieldCheck"></div><div><div class="account-title">حساب الإدارة</div><div class="account-sub">مدير الاستبيان</div></div></div>
+ <button id="logout" class="side-link logout-link" type="button"><span data-icon="LogOut"></span><span class="nav-label">تسجيل الخروج</span></button></div>
+</aside>
+<div class="workspace">
+<header class="header"><div class="brand guest-brand"><div class="brandmark" aria-hidden="true">K</div><div><div class="brandname">KAHRAMAN</div><div class="subtitle">إدارة استبيان إعادة التصميم</div></div></div><div class="workspace-heading"><button class="mobile-menu" type="button" id="menuDrawer" aria-label="فتح القائمة" aria-expanded="false" aria-controls="adminSidebar"><span data-icon="Menu"></span></button><span data-icon="PanelRight"></span><span>الإدارة</span><span data-icon="ChevronLeft"></span><strong id="workspaceTitle">الإرسالات</strong></div><div class="top-actions"><span class="admin-tag"><span data-icon="ShieldCheck"></span>جلسة الإدارة</span></div></header>
 <main>
 <div id="loading" class="empty"><span class="muted">جارٍ التحقق من الجلسة…</span></div>
 <section id="login" class="login-layout hidden"><form id="loginForm" class="login">
 <div class="login-top"><h1>تسجيل دخول الإدارة</h1><p>مراجعة الإجابات الواردة من العملاء.</p></div>
 <div class="login-body">
 <label class="field">اسم المستخدم<input class="input" name="username" id="username" required autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" dir="ltr" maxlength="100"></label>
-<div class="field"><label for="password">كلمة المرور</label><span class="password-wrap" dir="ltr"><input class="input" name="password" id="password" type="password" required autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" dir="ltr" maxlength="200"><button class="password-toggle" id="togglePassword" type="button" aria-label="إظهار كلمة المرور" aria-pressed="false">إظهار</button></span></div>
-<button class="btn" id="loginBtn" type="submit">تسجيل الدخول</button>
+<div class="field"><label for="password">كلمة المرور</label><span class="password-wrap" dir="ltr"><input class="input" name="password" id="password" type="password" required autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" dir="ltr" maxlength="200"><button class="password-toggle" id="togglePassword" type="button" aria-label="إظهار كلمة المرور" aria-pressed="false"><span data-icon="Eye"></span>إظهار</button></span></div>
+<button class="btn" id="loginBtn" type="submit"><span data-icon="LockKeyhole"></span>تسجيل الدخول</button>
 <p class="error hidden" id="loginError" role="alert"></p><p class="login-note">هذه الصفحة مخصصة لإدارة الاستبيان فقط.</p>
 </div></form></section>
 <section id="dashboard" class="hidden">
-<div class="overview"><div><h1>إجابات الاستبيان</h1><p>مراجعة بيانات العملاء، والاختيارات والملاحظات المرسلة.</p></div><div class="stat"><strong id="total">–</strong><span>إرسال مستلم</span></div></div>
-<div class="panel"><div class="toolbar"><h2>جميع الإرسالات</h2><div class="toolbar-controls"><input id="search" type="search" class="input search" placeholder="البحث بالاسم أو الشركة" aria-label="البحث بالاسم أو الشركة" maxlength="120"><button id="refresh" class="btn secondary" type="button">تحديث</button></div></div>
+<div class="overview"><div><h1>إجابات الاستبيان</h1><p>مراجعة بيانات العملاء، والاختيارات والملاحظات المرسلة.</p></div><div class="stat"><span class="stat-icon" data-icon="Inbox"></span><div><strong id="total">–</strong><span>إرسال مستلم</span></div></div></div>
+<div class="panel"><div class="toolbar"><h2>جميع الإرسالات</h2><div class="toolbar-controls"><div class="search-wrap"><span data-icon="Search"></span><input id="search" type="search" class="input search" placeholder="البحث بالاسم أو الشركة" aria-label="البحث بالاسم أو الشركة" maxlength="120"></div><button id="refresh" class="btn secondary" type="button"><span data-icon="RefreshCw"></span>تحديث</button></div></div>
 <div id="listState" class="empty"><span class="muted">جارٍ تحميل الإجابات…</span></div>
 <div id="tableWrap" class="table-scroll hidden"><table><thead><tr><th>اسم العميل</th><th>الشركة</th><th>تاريخ الإرسال</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
-<div class="footer"><span class="muted" id="resultsCount"></span><div class="pager"><button id="prev" class="btn secondary" disabled>السابق</button><span class="muted" id="pageLabel">١</span><button id="next" class="btn secondary" disabled>التالي</button></div></div>
+<div class="footer"><span class="muted" id="resultsCount"></span><div class="pager"><button id="prev" class="btn secondary" disabled><span data-icon="ChevronRight"></span>السابق</button><span class="muted" id="pageLabel">١</span><button id="next" class="btn secondary" disabled>التالي<span data-icon="ChevronLeft"></span></button></div></div>
 </div>
 </section>
 <section id="settings" class="hidden">
@@ -61,21 +185,28 @@
 <div class="toggle-row"><div><h2>إظهار قسم التواصل</h2><p>إلغاء التفعيل يخفي جميع بيانات التواصل من شاشة تأكيد الإرسال.</p></div><input id="contactEnabled" type="checkbox" aria-label="تفعيل قسم التواصل"></div>
 <div><h2>حقول التواصل</h2><p>أضف وسائل التواصل أو عدّل الاسم والقيمة ونوع الحقل.</p></div>
 <div id="contactRows"></div>
-<div class="settings-actions"><button class="btn secondary" id="addContact" type="button">+ إضافة حقل</button><button class="btn" id="saveContact" type="button">حفظ الإعدادات</button></div>
+<div class="settings-actions"><button class="btn secondary" id="addContact" type="button"><span data-icon="Plus"></span>إضافة حقل</button><button class="btn" id="saveContact" type="button"><span data-icon="Save"></span>حفظ الإعدادات</button></div>
 <p class="settings-msg" id="settingsMessage" role="status"></p>
 </div></section>
-<section id="detail" class="hidden"><button class="btn secondary back" id="backToList" type="button">← العودة إلى الإرسالات</button><div id="detailPanel" class="panel"></div></section>
-</main></div>
+<section id="detail" class="hidden"><button class="btn secondary back" id="backToList" type="button"><span data-icon="ArrowRight"></span>العودة إلى الإرسالات</button><div id="detailPanel" class="panel"></div></section>
+</main></div></div>
+<script src="/icons.js"></script>
 <script>
 'use strict';
-const $=id=>document.getElementById(id), ar=n=>Number(n).toLocaleString('ar-EG');
+const $=id=>document.getElementById(id), ar=n=>Number(n).toLocaleString('ar-EG'), icon=name=>window.KahramanIcon?.(name)||'';
 const groups=[{title:'الهدف والهوية',ids:['goal','reference','identity']},{title:'نطاق الصفحات',ids:['pages','admin']},{title:'الوظائف وتجربة الشراء',ids:['features','measurements','checkout_flow','currency']},{title:'الأجهزة واللغات',ids:['devices','languages','constraints']},{title:'التسليم والموعد',ids:['assets','deliverables','deadline','extra']}];
 const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 let page=1,query='',debounce,currentDetail=null,requestVersion=0,contactSettings={enabled:true,fields:[]};
-function show(id){['loading','login','dashboard','detail','settings'].forEach(x=>$(x).classList.toggle('hidden',x!==id));['logout','navList','navSettings'].forEach(x=>$(x).classList.toggle('hidden',id==='login'||id==='loading'))}
+function drawer(open,restore=false){document.body.classList.toggle('drawer-open',open);$('menuDrawer').setAttribute('aria-expanded',String(open));if(open)$('closeDrawer').focus();else if(restore&&window.matchMedia('(max-width:760px)').matches)$('menuDrawer').focus()}
+$('menuDrawer').addEventListener('click',()=>drawer(!document.body.classList.contains('drawer-open')));
+$('closeDrawer').addEventListener('click',()=>drawer(false,true));
+$('drawerOverlay').addEventListener('click',()=>drawer(false,true));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('drawer-open'))drawer(false,true)});
+window.matchMedia('(max-width:760px)').addEventListener('change',e=>{if(!e.matches)drawer(false)});
+function show(id){const auth=id!=='login'&&id!=='loading';document.body.classList.toggle('authenticated',auth);drawer(false);['loading','login','dashboard','detail','settings'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('workspaceTitle').textContent=id==='settings'?'إعدادات التواصل':id==='detail'?'تفاصيل الإرسال':'الإرسالات';for(const [nav,active] of [['navList',id==='dashboard'||id==='detail'],['navSettings',id==='settings']]){$(nav).classList.toggle('active',active);if(active)$(nav).setAttribute('aria-current','page');else $(nav).removeAttribute('aria-current')}}
 const api=async(action,options={})=>{const {params={},...rest}=options;const u=new URL('/api/admin',location.origin);u.searchParams.set('action',action);for(const [k,v] of Object.entries(params))u.searchParams.set(k,v);const r=await fetch(u,{...rest,cache:'no-store',credentials:'same-origin'});const data=await r.json().catch(()=>({}));return {status:r.status,...data}};
 function time(value){const d=new Date(value);return isNaN(d)?'—':new Intl.DateTimeFormat('ar-EG',{dateStyle:'medium',timeStyle:'short'}).format(d)}
-function state(title,desc,mark='؟'){$('listState').innerHTML='<div class="empty-mark">'+esc(mark)+'</div><h3>'+esc(title)+'</h3><p>'+esc(desc)+'</p>';$('listState').classList.remove('hidden');$('tableWrap').classList.add('hidden')}
+function state(title,desc,mark='؟'){$('listState').innerHTML='<div class="empty-mark">'+icon(mark==='…'?'LoaderCircle':mark==='!'?'CircleAlert':'Inbox')+'</div><h3>'+esc(title)+'</h3><p>'+esc(desc)+'</p>';$('listState').classList.remove('hidden');$('tableWrap').classList.add('hidden')}
 async function loadList(){
  const version=++requestVersion;show('dashboard');state('جارٍ التحميل','يرجى الانتظار قليلًا…','…');$('prev').disabled=true;$('next').disabled=true;
  try{
@@ -85,7 +216,7 @@ async function loadList(){
  $('total').textContent=ar(r.total);$('pageLabel').textContent=ar(r.page);$('resultsCount').textContent=ar(r.matched)+' نتيجة';
  $('prev').disabled=r.page<=1;$('next').disabled=r.page*r.size>=r.matched;
  if(!r.items.length){state(query?'لا توجد نتائج':'لا توجد إرسالات حتى الآن',query?'جرّب البحث عن اسم أو شركة مختلفة.':'ستظهر إجابات العملاء هنا عند إرسال الاستبيان.','–');return}
- $('rows').innerHTML=r.items.map(x=>'<tr><td class="client-cell">'+esc(x.respondent?.name||'لم يُذكر الاسم')+'</td><td class="company">'+esc(x.respondent?.company||'—')+'</td><td class="time">'+esc(time(x.submittedAt))+'</td><td><button type="button" class="btn text" data-id="'+esc(x._id)+'">عرض التفاصيل ←</button></td></tr>').join('');
+ $('rows').innerHTML=r.items.map(x=>'<tr><td class="client-cell"><div class="client-info"><span class="client-icon">'+icon('UserRound')+'</span><span>'+esc(x.respondent?.name||'لم يُذكر الاسم')+'</span></div></td><td class="company" data-label="الشركة">'+esc(x.respondent?.company||'—')+'</td><td class="time" data-label="تاريخ الإرسال">'+esc(time(x.submittedAt))+'</td><td><button type="button" class="btn text" data-id="'+esc(x._id)+'">عرض التفاصيل'+icon('ChevronLeft')+'</button></td></tr>').join('');
  $('listState').classList.add('hidden');$('tableWrap').classList.remove('hidden');
  }catch(e){if(version===requestVersion)state('تعذر تحميل الإرسالات','اضغط على تحديث لإعادة المحاولة.','!')}
 }
@@ -94,14 +225,14 @@ async function loadDetail(id){
  ++requestVersion;show('detail');$('detailPanel').innerHTML='<div class="empty">جارٍ تحميل الإجابة…</div>';currentDetail=null;
  try{const r=await api('detail',{params:{id}});if(r.status===401){show('login');return}if(!r.ok)throw Error();const d=r.submission;currentDetail=d;
  const responses=Array.isArray(d.responses)?d.responses:[];const map=Object.fromEntries(responses.map(x=>[x.questionId,x]));
- $('detailPanel').innerHTML='<div class="detail-head"><div><h2>'+esc(d.respondent?.name||'إرسال دون اسم')+'</h2><p>'+esc(d.respondent?.company?'الشركة: '+d.respondent.company+' · ':'')+'تاريخ الإرسال: '+esc(time(d.submittedAt))+'</p></div><button class="btn secondary" id="copySummary" type="button">نسخ الإجابات</button></div><div class="detail-content">'+groups.map(g=>'<section class="section-block"><h3>'+esc(g.title)+'</h3>'+g.ids.map(id=>map[id]).filter(Boolean).map(x=>'<div class="answer-row"><p class="question">'+esc(x.question)+'</p><p class="answer">'+esc(answerText(x))+'</p>'+(x.note?'<div class="note"><b>ملاحظة:</b> '+esc(x.note)+'</div>':'')+'</div>').join('')+'</section>').join('')+'</div>';window.scrollTo({top:0,behavior:'smooth'});
+ $('detailPanel').innerHTML='<div class="detail-head"><div><h2>'+esc(d.respondent?.name||'إرسال دون اسم')+'</h2><p>'+esc(d.respondent?.company?'الشركة: '+d.respondent.company+' · ':'')+'تاريخ الإرسال: '+esc(time(d.submittedAt))+'</p></div><button class="btn secondary" id="copySummary" type="button">'+icon('Copy')+'نسخ الإجابات</button></div><div class="detail-content">'+groups.map(g=>'<section class="section-block"><h3>'+esc(g.title)+'</h3>'+g.ids.map(id=>map[id]).filter(Boolean).map(x=>'<div class="answer-row"><p class="question">'+esc(x.question)+'</p><p class="answer">'+esc(answerText(x))+'</p>'+(x.note?'<div class="note"><b>ملاحظة:</b> '+esc(x.note)+'</div>':'')+'</div>').join('')+'</section>').join('')+'</div>';window.scrollTo({top:0,behavior:'smooth'});
  }catch(e){$('detailPanel').innerHTML='<div class="empty"><h3>تعذر تحميل الإجابة</h3><p>ارجع إلى القائمة وحاول مرة أخرى.</p></div>'}
 }
-$('togglePassword').addEventListener('click',()=>{const input=$('password'),button=$('togglePassword');const visible=input.type==='password';input.type=visible?'text':'password';button.textContent=visible?'إخفاء':'إظهار';button.setAttribute('aria-pressed',String(visible));button.setAttribute('aria-label',visible?'إخفاء كلمة المرور':'إظهار كلمة المرور')});
+$('togglePassword').addEventListener('click',()=>{const input=$('password'),button=$('togglePassword');const visible=input.type==='password';input.type=visible?'text':'password';button.innerHTML=icon(visible?'EyeOff':'Eye')+(visible?'إخفاء':'إظهار');button.setAttribute('aria-pressed',String(visible));button.setAttribute('aria-label',visible?'إخفاء كلمة المرور':'إظهار كلمة المرور')});
 $('loginForm').addEventListener('submit',async e=>{
  e.preventDefault();const b=$('loginBtn'),err=$('loginError');b.disabled=true;b.textContent='جارٍ تسجيل الدخول…';err.classList.add('hidden');
- try{const r=await api('login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('username').value.trim().toLowerCase(),password:$('password').value})});if(r.ok){$('password').value='';$('password').type='password';$('togglePassword').textContent='إظهار';$('togglePassword').setAttribute('aria-pressed','false');$('togglePassword').setAttribute('aria-label','إظهار كلمة المرور');await loadList();return}err.textContent=r.status===429?'محاولات كثيرة. يرجى الانتظار قليلًا قبل المحاولة مجددًا.':r.status===401?'اسم المستخدم أو كلمة المرور غير صحيحة. تأكد من الأحرف الصغيرة والأرقام الإنجليزية وعدم وجود مسافات في كلمة المرور.':'تعذر تسجيل الدخول، حاول مرة أخرى.';err.classList.remove('hidden')}
- catch(e){err.textContent='تعذر الاتصال بالخادم.';err.classList.remove('hidden')}finally{b.disabled=false;b.textContent='تسجيل الدخول'}
+ try{const r=await api('login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('username').value.trim().toLowerCase(),password:$('password').value})});if(r.ok){$('password').value='';$('password').type='password';$('togglePassword').innerHTML=icon('Eye')+'إظهار';$('togglePassword').setAttribute('aria-pressed','false');$('togglePassword').setAttribute('aria-label','إظهار كلمة المرور');await loadList();return}err.textContent=r.status===429?'محاولات كثيرة. يرجى الانتظار قليلًا قبل المحاولة مجددًا.':r.status===401?'اسم المستخدم أو كلمة المرور غير صحيحة. تأكد من الأحرف الصغيرة والأرقام الإنجليزية وعدم وجود مسافات في كلمة المرور.':'تعذر تسجيل الدخول، حاول مرة أخرى.';err.classList.remove('hidden')}
+ catch(e){err.textContent='تعذر الاتصال بالخادم.';err.classList.remove('hidden')}finally{b.disabled=false;b.innerHTML=icon('LockKeyhole')+'تسجيل الدخول'}
 });
 $('logout').addEventListener('click',async()=>{try{const r=await api('logout',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});if(!r.ok)throw Error();currentDetail=null;$('rows').innerHTML='';$('detailPanel').innerHTML='';$('password').value='';show('login')}catch(e){alert('تعذر تسجيل الخروج، يرجى المحاولة مرة أخرى.')}});
 $('refresh').addEventListener('click',loadList);
@@ -110,11 +241,11 @@ $('prev').addEventListener('click',()=>{if(page>1){page--;loadList()}});
 $('next').addEventListener('click',()=>{page++;loadList()});
 $('rows').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)loadDetail(b.dataset.id)});
 $('backToList').addEventListener('click',()=>{currentDetail=null;loadList()});
-$('detailPanel').addEventListener('click',async e=>{if(e.target.id!=='copySummary'||!currentDetail)return;const d=currentDetail;const text=[d.respondent?.name||'إرسال دون اسم',d.respondent?.company||'',time(d.submittedAt),'',...d.responses.map(x=>x.question+'\n'+answerText(x)+(x.note?'\nملاحظة: '+x.note:'')+'\n')].join('\n');try{await navigator.clipboard.writeText(text);e.target.textContent='تم النسخ'}catch{e.target.textContent='تعذر النسخ'}});
+$('detailPanel').addEventListener('click',async e=>{const button=e.target.closest('#copySummary');if(!button||!currentDetail)return;const d=currentDetail;const text=[d.respondent?.name||'إرسال دون اسم',d.respondent?.company||'',time(d.submittedAt),'',...d.responses.map(x=>x.question+'\n'+answerText(x)+(x.note?'\nملاحظة: '+x.note:'')+'\n')].join('\n');try{await navigator.clipboard.writeText(text);button.innerHTML=icon('Check')+'تم النسخ'}catch{button.textContent='تعذر النسخ'}});
 const contactTypes=[['text','نص'],['email','بريد إلكتروني'],['whatsapp','واتساب'],['phone','هاتف'],['url','رابط HTTPS']];
 function renderContact(){
  $('contactEnabled').checked=contactSettings.enabled;
- $('contactRows').innerHTML=contactSettings.fields.map((f,i)=>'<div class="field-row" data-index="'+i+'"><label>عنوان الحقل<input class="input" data-prop="label" value="'+esc(f.label)+'" maxlength="60" placeholder="مثال: البريد الإلكتروني"></label><label>النوع<select data-prop="type">'+contactTypes.map(t=>'<option value="'+t[0]+'" '+(f.type===t[0]?'selected':'')+'>'+t[1]+'</option>').join('')+'</select></label><label>القيمة<input class="input" data-prop="value" value="'+esc(f.value)+'" maxlength="300" placeholder="بيانات التواصل"></label><button type="button" class="remove" data-remove="'+i+'">حذف</button></div>').join('');
+ $('contactRows').innerHTML=contactSettings.fields.map((f,i)=>'<div class="field-row" data-index="'+i+'"><label>عنوان الحقل<input class="input" data-prop="label" value="'+esc(f.label)+'" maxlength="60" placeholder="مثال: البريد الإلكتروني"></label><label>النوع<select data-prop="type">'+contactTypes.map(t=>'<option value="'+t[0]+'" '+(f.type===t[0]?'selected':'')+'>'+t[1]+'</option>').join('')+'</select></label><label>القيمة<input class="input" data-prop="value" value="'+esc(f.value)+'" maxlength="300" placeholder="بيانات التواصل"></label><button type="button" class="remove" data-remove="'+i+'">'+icon('Trash2')+'حذف</button></div>').join('');
  if(!contactSettings.fields.length)$('contactRows').innerHTML='<p class="muted" style="padding:14px 0">لم تتم إضافة أي حقول بعد.</p>';
 }
 async function loadSettings(){
@@ -135,3 +266,4 @@ $('navList').addEventListener('click',()=>{page=1;loadList()});
 $('navSettings').addEventListener('click',loadSettings);
 (async()=>{try{const r=await api('session');if(r.ok)await loadList();else show('login')}catch{show('login')}})();
 </script></body></html>
+
