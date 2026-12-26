@@ -90,7 +90,7 @@ export default async function handler(req,res){
    const since=Number.isFinite(requested)&&requested>0?new Date(Math.min(requested,Date.now())):new Date();
    const filter={submittedAt:{$gt:since}};
    const [count,items]=await Promise.all([col.countDocuments(filter),col.find(filter,{projection:{respondent:1,submittedAt:1}}).sort({submittedAt:-1,_id:-1}).limit(10).toArray()]);
-   return res.status(200).json({ok:true,count,items,now:Date.now()});
+   return res.status(200).json({ok:true,count,items,now:Date.now(),emailConfigured:Boolean(process.env.RESEND_API_KEY)});
   }
   if(action==='detail'){
    const id=String(req.query?.id||'');
