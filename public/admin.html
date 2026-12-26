@@ -144,6 +144,60 @@ tbody td:last-child{text-align:left}
  .login-layout{min-height:calc(100dvh - 100px)}
 }
 @media(prefers-reduced-motion:reduce){.admin-sidebar,.side-link{transition:none!important}}
+
+/* Clear answer reading and per-response export. */
+.detail-head{align-items:flex-start;padding:22px 25px;background:linear-gradient(128deg,#fff 55%,#f6f8f2)}
+.respondent-summary{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
+.summary-chip{display:inline-flex;align-items:center;gap:7px;max-width:100%;padding:7px 11px;background:#f4f6f1;border:1px solid #e3e9df;border-radius:10px;color:#586554;font-size:11px;overflow-wrap:anywhere}
+.summary-chip .ui-icon{width:15px;height:15px;color:#6b8066}
+.detail-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:none}
+.answer-overview{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 19px;margin:16px 0 19px;border:1px solid #e1e9dc;border-radius:13px;background:linear-gradient(115deg,#f3f7f0,#fbfcf9)}
+.answer-overview strong{display:block;font-size:14px;color:#354a37}
+.answer-overview span{display:block;margin-top:2px;color:#788276;font-size:11px}
+.answer-overview .overview-icon{display:grid;place-items:center;width:39px;height:39px;flex:none;border-radius:12px;background:#e6eee1;color:#567352}
+.detail-groups{display:grid;gap:14px}
+.section-block{overflow:hidden;border:1px solid #e4e8e1;border-radius:14px;background:#fff}
+.section-block h3{display:flex;align-items:center;gap:9px;padding:12px 16px;margin:0;border:0;background:#f5f7f3;color:#344b37;font-size:13px}
+.group-mark{display:grid;place-items:center;width:27px;height:27px;flex:none;border-radius:8px;background:#e7eee3;color:#557251}
+.group-mark .ui-icon{width:15px;height:15px}
+.group-count{margin-right:auto;padding:3px 8px;border:1px solid #e1e6de;border-radius:20px;background:#fff;color:#70796d;font-size:10px;white-space:nowrap}
+.group-answers{padding:2px 16px}
+.answer-row{padding:14px 0;border-bottom:1px solid #eff1ed}
+.answer-row:last-child{border-bottom:0}
+.answer-heading{display:flex;align-items:flex-start;gap:9px}
+.answer-index{display:grid;place-items:center;width:23px;height:23px;flex:none;margin-top:0;border-radius:7px;background:#f1f4ee;color:#61745b;font-size:10px;font-weight:700}
+.answer-content{flex:1;min-width:0}
+.question{font-size:13px;line-height:1.75;color:#39453a;margin:0 0 8px}
+.answer-value{display:flex;align-items:flex-start;gap:8px;color:#354b36;font-size:13px;line-height:1.8;font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.answer-value .ui-icon{width:17px;height:17px;flex:none;margin-top:3px;color:#71896c}
+.answer-value.unanswered{color:#868b81;font-weight:400}
+.answer-options{display:flex;flex-wrap:wrap;gap:6px;margin-top:1px}
+.answer-option{display:inline-flex;align-items:flex-start;gap:6px;max-width:100%;padding:6px 10px;border:1px solid #e2e9de;border-radius:9px;background:#f6f8f4;color:#3d5340;font-size:12px;line-height:1.65;overflow-wrap:anywhere}
+.answer-option .ui-icon{width:14px;height:14px;flex:none;margin-top:2px;color:#789070}
+.answer-note{display:flex;align-items:flex-start;gap:8px;margin:10px 0 0 32px;padding:10px 12px;border:1px solid #eee8da;border-radius:10px;background:#faf8f2;color:#665f51;font-size:12px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.answer-note .ui-icon{width:16px;height:16px;flex:none;margin-top:3px;color:#a48b5f}
+.detail-head .btn{min-height:40px}
+@media(max-width:760px){
+ .detail-head{padding:16px;gap:13px}
+ .detail-head h2{font-size:19px}
+ .detail-head p{font-size:11px}
+ .respondent-summary{gap:6px;margin-top:10px}
+ .summary-chip{max-width:100%;padding:6px 8px;font-size:10px}
+ .detail-actions{width:100%}
+ .detail-actions .btn{flex:1;min-width:0;white-space:normal;line-height:1.5}
+ .answer-overview{align-items:center;padding:12px 13px}
+ .answer-overview span{font-size:10px}
+ .detail-content{padding:0 12px 16px}
+ .detail-groups{gap:10px}
+ .section-block{border-radius:12px}
+ .section-block h3{padding:10px 11px;font-size:12px}
+ .group-answers{padding:1px 11px}
+ .answer-row{padding:12px 0}
+ .question{font-size:13px}
+ .answer-value{font-size:13px}
+ .answer-option{font-size:12px}
+ .answer-note{margin-inline-start:0}
+}
 </style>
 </head>
 <body>
@@ -221,11 +275,51 @@ async function loadList(){
  }catch(e){if(version===requestVersion)state('تعذر تحميل الإرسالات','اضغط على تحديث لإعادة المحاولة.','!')}
 }
 function answerText(x){const a=x?.answerLabel;if(Array.isArray(a))return a.length?a.join('، '):'لم تتم الإجابة';return a===null||a===undefined||a===''?'لم تتم الإجابة':String(a)}
+function orderedResponseGroups(responses){
+ const remaining=new Map(responses.map(item=>[item.questionId,item]));
+ const ordered=groups.map(group=>({title:group.title,items:group.ids.map(id=>remaining.get(id)).filter(Boolean)})).filter(group=>group.items.length);
+ const known=new Set(groups.flatMap(group=>group.ids));
+ const ungrouped=responses.filter(item=>!known.has(item.questionId));
+ if(ungrouped.length)ordered.push({title:'أسئلة إضافية',items:ungrouped});
+ return ordered;
+}
+function exportResponse(){
+ if(!currentDetail)return;
+ const d=currentDetail;
+ const responses=Array.isArray(d.responses)?d.responses:[];
+ const payload={
+  project:d.project||'kahraman-redesign',
+  schemaVersion:d.schemaVersion||null,
+  submissionId:String(d._id||''),
+  submittedAt:d.submittedAt?new Date(d.submittedAt).toISOString():null,
+  respondent:{name:d.respondent?.name||'',company:d.respondent?.company||''},
+  sections:orderedResponseGroups(responses).map(group=>({
+   title:group.title,
+   questions:group.items.map(item=>({
+    id:item.questionId,
+    question:item.question||item.questionId,
+    answer:item.answer??null,
+    answerText:answerText(item),
+    note:item.note||''
+   }))
+  })),
+  totalQuestions:responses.length
+ };
+ const name=String(d.respondent?.name||'client').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-+|-+$/g,'').slice(0,48)||'client';
+ const date=d.submittedAt?new Date(d.submittedAt).toISOString().slice(0,10):'submission';
+ const blob=new Blob(['\uFEFF',JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+ const url=URL.createObjectURL(blob),link=document.createElement('a');
+ link.href=url;link.download='kahraman-'+name+'-'+date+'.json';document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
 async function loadDetail(id){
  ++requestVersion;show('detail');$('detailPanel').innerHTML='<div class="empty">جارٍ تحميل الإجابة…</div>';currentDetail=null;
  try{const r=await api('detail',{params:{id}});if(r.status===401){show('login');return}if(!r.ok)throw Error();const d=r.submission;currentDetail=d;
  const responses=Array.isArray(d.responses)?d.responses:[];const map=Object.fromEntries(responses.map(x=>[x.questionId,x]));
- $('detailPanel').innerHTML='<div class="detail-head"><div><h2>'+esc(d.respondent?.name||'إرسال دون اسم')+'</h2><p>'+esc(d.respondent?.company?'الشركة: '+d.respondent.company+' · ':'')+'تاريخ الإرسال: '+esc(time(d.submittedAt))+'</p></div><button class="btn secondary" id="copySummary" type="button">'+icon('Copy')+'نسخ الإجابات</button></div><div class="detail-content">'+groups.map(g=>'<section class="section-block"><h3>'+esc(g.title)+'</h3>'+g.ids.map(id=>map[id]).filter(Boolean).map(x=>'<div class="answer-row"><p class="question">'+esc(x.question)+'</p><p class="answer">'+esc(answerText(x))+'</p>'+(x.note?'<div class="note"><b>ملاحظة:</b> '+esc(x.note)+'</div>':'')+'</div>').join('')+'</section>').join('')+'</div>';window.scrollTo({top:0,behavior:'smooth'});
+ const grouped=orderedResponseGroups(responses);
+ const answeredCount=responses.filter(x=>x.answer!==null&&x.answer!==''&&(!Array.isArray(x.answer)||x.answer.length)).length;
+ let questionNumber=0;
+ $('detailPanel').innerHTML='<header class="detail-head"><div><h2>'+esc(d.respondent?.name||'إرسال دون اسم')+'</h2><div class="respondent-summary">'+(d.respondent?.company?'<span class="summary-chip">'+icon('PanelsTopLeft')+esc(d.respondent.company)+'</span>':'')+'<span class="summary-chip">'+icon('CalendarCheck')+esc(time(d.submittedAt))+'</span><span class="summary-chip">'+icon('FileText')+ar(responses.length)+' سؤال</span></div></div><div class="detail-actions"><button class="btn secondary" id="copySummary" type="button">'+icon('Copy')+'نسخ النص</button><button class="btn" id="downloadJson" type="button">'+icon('Download')+'تنزيل JSON</button></div></header><div class="detail-content"><div class="answer-overview"><div><strong>إجابات العميل</strong><span>'+ar(answeredCount)+' من '+ar(responses.length)+' سؤال تمت الإجابة عنه</span></div><span class="overview-icon">'+icon('ListChecks')+'</span></div><div class="detail-groups">'+grouped.map(g=>'<section class="section-block"><h3><span class="group-mark">'+icon('PanelsTopLeft')+'</span>'+esc(g.title)+'<span class="group-count">'+ar(g.items.length)+' أسئلة</span></h3><div class="group-answers">'+g.items.map(x=>{questionNumber++;const chosen=Array.isArray(x.answerLabel)?x.answerLabel:Array.isArray(x.answer)?x.answerLabel:[x.answerLabel];const answered=x.answer!==null&&x.answer!==''&&(!Array.isArray(x.answer)||x.answer.length);return '<article class="answer-row"><div class="answer-heading"><span class="answer-index">'+ar(questionNumber)+'</span><div class="answer-content"><h4 class="question">'+esc(x.question||'سؤال')+'</h4>'+(answered&&Array.isArray(chosen)?'<div class="answer-options">'+chosen.map(option=>'<span class="answer-option">'+icon('Check')+esc(option)+'</span>').join('')+'</div>':'<div class="answer-value '+(answered?'':'unanswered')+'">'+icon(answered?'Check':'CircleAlert')+esc(answerText(x))+'</div>')+(x.note?'<div class="answer-note">'+icon('MessageSquarePlus')+'<span>'+esc(x.note)+'</span></div>':'')+'</div></div></article>'}).join('')+'</div></section>').join('')+'</div></div>';window.scrollTo({top:0,behavior:'smooth'});
  }catch(e){$('detailPanel').innerHTML='<div class="empty"><h3>تعذر تحميل الإجابة</h3><p>ارجع إلى القائمة وحاول مرة أخرى.</p></div>'}
 }
 $('togglePassword').addEventListener('click',()=>{const input=$('password'),button=$('togglePassword');const visible=input.type==='password';input.type=visible?'text':'password';button.innerHTML=icon(visible?'EyeOff':'Eye')+(visible?'إخفاء':'إظهار');button.setAttribute('aria-pressed',String(visible));button.setAttribute('aria-label',visible?'إخفاء كلمة المرور':'إظهار كلمة المرور')});
@@ -241,7 +335,14 @@ $('prev').addEventListener('click',()=>{if(page>1){page--;loadList()}});
 $('next').addEventListener('click',()=>{page++;loadList()});
 $('rows').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)loadDetail(b.dataset.id)});
 $('backToList').addEventListener('click',()=>{currentDetail=null;loadList()});
-$('detailPanel').addEventListener('click',async e=>{const button=e.target.closest('#copySummary');if(!button||!currentDetail)return;const d=currentDetail;const text=[d.respondent?.name||'إرسال دون اسم',d.respondent?.company||'',time(d.submittedAt),'',...d.responses.map(x=>x.question+'\n'+answerText(x)+(x.note?'\nملاحظة: '+x.note:'')+'\n')].join('\n');try{await navigator.clipboard.writeText(text);button.innerHTML=icon('Check')+'تم النسخ'}catch{button.textContent='تعذر النسخ'}});
+$('detailPanel').addEventListener('click',async e=>{
+ const download=e.target.closest('#downloadJson');
+ if(download){exportResponse();return}
+ const button=e.target.closest('#copySummary');
+ if(!button||!currentDetail)return;
+ const text=[currentDetail.respondent?.name||'إرسال دون اسم',currentDetail.respondent?.company||'',time(currentDetail.submittedAt),'',...currentDetail.responses.map(x=>x.question+'\n'+answerText(x)+(x.note?'\nملاحظة: '+x.note:'')+'\n')].join('\n');
+ try{await navigator.clipboard.writeText(text);button.innerHTML=icon('Check')+'تم النسخ'}catch{button.textContent='تعذر النسخ'}
+});
 const contactTypes=[['text','نص'],['email','بريد إلكتروني'],['whatsapp','واتساب'],['phone','هاتف'],['url','رابط HTTPS']];
 function renderContact(){
  $('contactEnabled').checked=contactSettings.enabled;
