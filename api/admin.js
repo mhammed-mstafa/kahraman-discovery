@@ -85,6 +85,13 @@ export default async function handler(req,res){
   if(action==='session')return res.status(200).json({ok:true});
   if(action==='settings'){const settings=await readContact(await getDb());return res.status(200).json({ok:true,settings})}
   const col=(await getDb()).collection(isTest(req)?'test_submissions':'responses');
+  if(action==='notifications'){
+   const requested=Number(req.query?.since);
+   const since=Number.isFinite(requested)&&requested>0?new Date(Math.min(requested,Date.now())):new Date();
+   const filter={submittedAt:{$gt:since}};
+   const [count,items]=await Promise.all([col.countDocuments(filter),col.find(filter,{projection:{respondent:1,submittedAt:1}}).sort({submittedAt:-1,_id:-1}).limit(10).toArray()]);
+   return res.status(200).json({ok:true,count,items,now:Date.now(),emailConfigured:Boolean(process.env.RESEND_API_KEY&&process.env.EMAIL_FROM)});
+  }
   if(action==='detail'){
    const id=String(req.query?.id||'');
    if(!/^[a-zA-Z0-9-]{10,80}$/.test(id))return fail(res,400,'invalid_id');
