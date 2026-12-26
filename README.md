@@ -20,4 +20,4 @@ The contact section on the confirmation screen is enabled by default. Manage its
 
 ## Admin notifications
 
-The admin dashboard polls for new submissions while an admin session is open and shows an unread badge and a list of recent submissions. Opening the notifications menu marks current items as read in the browser.
+The admin dashboard polls for new submissions while an admin session is open and shows an unread badge and a list of recent submissions. Opening the notifications menu marks current items as read in the browser. New production submissions also send a generic email notification (without client answers or identifying details) to `info@muhamed-mustafa.dev` from `notifications@muhamed-mustafa.dev`. Set a sending-only `RESEND_API_KEY` in Vercel Production to enable it; no test submissions or duplicate retries trigger an email.
