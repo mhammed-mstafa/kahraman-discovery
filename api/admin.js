@@ -69,6 +69,15 @@ export default async function handler(req,res){
     let value;try{const body=typeof req.body==='string'?JSON.parse(req.body):req.body;value=validateContact(body)}catch{return fail(res,400,'invalid_settings')}
     const settings=await writeContact(await getDb(),value);return res.status(200).json({ok:true,settings});
    }
+   if(action==='delete'){
+    if(!sameOrigin(req))return fail(res,403,'forbidden');
+    if(!isAuthenticated(req))return fail(res,401,'unauthorized');
+    let id;try{const body=typeof req.body==='string'?JSON.parse(req.body):req.body;id=String(body?.id||'');if(!/^[a-zA-Z0-9-]{10,80}$/.test(id))throw Error()}catch{return fail(res,400,'invalid_id')}
+    const col=(await getDb()).collection(isTest(req)?'test_submissions':'responses');
+    const result=await col.deleteOne({_id:id});
+    if(!result.deletedCount)return fail(res,404,'not_found');
+    return res.status(200).json({ok:true,deletedId:id});
+   }
    return fail(res,400,'invalid_action');
   }
   if(req.method!=='GET'){res.setHeader('Allow','GET, POST');return fail(res,405,'method_not_allowed')}
