@@ -4,7 +4,7 @@ Arabic RTL client questionnaire and password-protected submissions dashboard.
 
 - Public questionnaire: `/`
 - Administrative dashboard: `/admin`
-- API: `POST /api/submit`; `/api/admin?action=list|detail|session|login|logout`
+- API: `POST /api/submit`; `/api/admin?action=list|detail|notifications|session|login|logout|delete`
 - Database: MongoDB Atlas, database `kahraman_discovery`, collection `responses`.
 - Test submissions use a separate collection and the optional test header.
 
@@ -17,3 +17,7 @@ Public drafts (answers, notes, optional company, name, current step) are stored 
 Admin authentication uses a signed, short-lived HttpOnly/Secure/SameSite session cookie and a database-backed rate limit for login attempts. The public page never receives admin credentials or database credentials.
 
 The contact section on the confirmation screen is enabled by default. Manage its visibility, labels, values and types in the dashboard (settings stored in `survey_settings`). The public submit endpoint returns only enabled contact fields after a confirmed submission. No admin access is exposed publicly.
+
+## Admin notifications
+
+The admin dashboard polls for new submissions while an admin session is open and shows an unread badge and a list of recent submissions. Opening the notifications menu marks current items as read in the browser.
